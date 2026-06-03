@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Your Batch · Sitara™ by The Foundation Room</title>
+  <meta name="description" content="Select a live class slot and begin your riyaz with Niladri Kumaar. Sitara™ by The Foundation Room.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site-chrome.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #06080F;
+      color: #fff;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── HERO STRIP ─── */
+    .hero-strip {
+      padding: 120px 24px 60px;
+      text-align: center;
+      background: linear-gradient(to bottom, rgba(200,168,75,0.04) 0%, transparent 100%);
+      border-bottom: 1px solid rgba(200,168,75,0.10);
+    }
+    .hero-eyebrow {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.30em;
+      color: #C8A84B;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.05;
+      letter-spacing: 0.01em;
+      margin-bottom: 16px;
+    }
+    .hero-sub {
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.02em;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    .slots-section {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 56px 24px 120px;
+    }
+
+    /* ─── LOADING ─── */
+    .spinner-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 80px 0;
+      color: rgba(255,255,255,0.40);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .spinner {
+      width: 36px; height: 36px;
+      border: 2px solid rgba(200,168,75,0.20);
+      border-top-color: #C8A84B;
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ─── EMPTY STATE ─── */
+    .empty-state {
+      text-align: center;
+      padding: 80px 24px;
+      display: none;
+    }
+    .empty-state h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.60);
+      margin-bottom: 14px;
+    }
+    .empty-state a {
+      color: #C8A84B;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ─── CARDS GRID ─── */
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      display: none;
+    }
+    @media (max-width: 640px) {
+      .slots-grid { grid-template-columns: 1fr; }
+    }
+
+    .slot-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 28px 28px 24px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      position: relative;
+    }
+    .slot-card:hover {
+      border-color: rgba(200,168,75,0.35);
+      background: rgba(200,168,75,0.04);
+    }
+    .slot-card.selected {
+      border-color: #C8A84B;
+      background: rgba(200,168,75,0.07);
+      box-shadow: 0 0 0 1px #C8A84B, 0 8px 32px rgba(200,168,75,0.12);
+    }
+    .slot-card.full {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .slot-card.full:hover {
+      border-color: rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .card-batch-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .card-date {
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.70);
+      margin-bottom: 4px;
+      letter-spacing: 0.01em;
+    }
+    .card-time {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-seats {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #C8A84B;
+    }
+    .card-seats.full-badge {
+      color: #E05555;
+    }
+    .select-btn {
+      background: transparent;
+      border: 1px solid rgba(200,168,75,0.50);
+      color: #C8A84B;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      padding: 9px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s, color 0.18s;
+      white-space: nowrap;
+    }
+    .select-btn:hover {
+      background: #C8A84B;
+      border-color: #C8A84B;
+      color: #06080F;
+    }
+    .slot-card.selected .select-btn {
+      background: #C8A84B;
+      border-color: #C8A84B;
+      color: #06080F;
+    }
+    .select-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .select-btn:disabled:hover {
+      background: transparent;
+      border-color: rgba(200,168,75,0.50);
+      color: #C8A84B;
+    }
+
+    /* ─── STICKY BOTTOM BAR ─── */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 300;
+      background: rgba(8,11,20,0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(200,168,75,0.25);
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      transform: translateY(100%);
+      transition: transform 0.28s cubic-bezier(0.16,1,0.3,1);
+    }
+    .bottom-bar.visible {
+      transform: translateY(0);
+    }
+    .bottom-bar-label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.60);
+      letter-spacing: 0.01em;
+    }
+    .bottom-bar-label strong {
+      color: #fff;
+      font-weight: 500;
+    }
+    .book-now-btn {
+      background: #C8A84B;
+      color: #06080F;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 13px 32px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.18s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .book-now-btn:hover { background: #E2C26A; }
+    .book-now-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    @media (max-width: 520px) {
+      .bottom-bar { flex-direction: column; padding: 16px 20px; }
+      .book-now-btn { width: 100%; text-align: center; }
+    }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      z-index: 500;
+      background: rgba(0,0,0,0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      display: none;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #0E1120;
+      border: 1px solid rgba(200,168,75,0.25);
+      border-radius: 12px;
+      padding: 40px 36px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+    }
+    .modal-icon {
+      font-size: 40px;
+      margin-bottom: 16px;
+    }
+    .modal-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .modal-body {
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .modal-body a {
+      color: #C8A84B;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .modal-close {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.60);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      padding: 10px 28px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: border-color 0.18s, color 0.18s;
+    }
+    .modal-close:hover {
+      border-color: rgba(255,255,255,0.40);
+      color: #fff;
+    }
+
+    /* ─── SUCCESS STATE ─── */
+    .success-screen {
+      display: none;
+      min-height: 70vh;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px;
+    }
+    .success-screen.visible { display: flex; }
+    .success-inner {
+      max-width: 520px;
+    }
+    .success-checkmark {
+      font-size: 56px;
+      margin-bottom: 24px;
+      display: block;
+    }
+    .success-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 700;
+      color: #C8A84B;
+      margin-bottom: 10px;
+    }
+    .success-sub {
+      font-size: 14px;
+      color: rgba(255,255,255,0.50);
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+    .success-card {
+      background: rgba(200,168,75,0.08);
+      border: 1px solid rgba(200,168,75,0.30);
+      border-radius: 10px;
+      padding: 24px 28px;
+      text-align: left;
+      margin-bottom: 28px;
+    }
+    .success-card-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .success-card-row:last-child { margin-bottom: 0; }
+    .success-card-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #C8A84B;
+      min-width: 60px;
+      padding-top: 1px;
+    }
+    .success-card-value {
+      color: rgba(255,255,255,0.85);
+    }
+    .success-email-note {
+      font-size: 13px;
+      color: #C8A84B;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+    .success-dashboard-btn {
+      display: inline-block;
+      margin-top: 24px;
+      background: transparent;
+      border: 1px solid rgba(200,168,75,0.45);
+      color: #C8A84B;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 12px 28px;
+      border-radius: 4px;
+      transition: background 0.18s, border-color 0.18s, color 0.18s;
+    }
+    .success-dashboard-btn:hover {
+      background: #C8A84B;
+      border-color: #C8A84B;
+      color: #06080F;
+    }
+
+    /* ─── ERROR TOAST ─── */
+    .toast {
+      position: fixed;
+      bottom: 96px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 600;
+      background: #2A0B0B;
+      border: 1px solid rgba(224,85,85,0.35);
+      color: #E05555;
+      font-size: 13px;
+      padding: 12px 22px;
+      border-radius: 6px;
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+      white-space: nowrap;
+      max-width: 90vw;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Site nav -->
+  <div data-site-nav></div>
+
+  <!-- Hero Strip -->
+  <div class="hero-strip">
+    <p class="hero-eyebrow">SITARA&#8482;</p>
+    <h1 class="hero-title">Choose Your Batch</h1>
+    <p class="hero-sub">Select a live class slot and begin your riyaz with Niladri Kumaar</p>
+  </div>
+
+  <!-- Main Slots Section -->
+  <section class="slots-section" id="slots-section">
+    <!-- Loading -->
+    <div class="spinner-wrap" id="loading-state">
+      <div class="spinner"></div>
+      <span>Loading upcoming batches&hellip;</span>
+    </div>
+
+    <!-- Empty state -->
+    <div class="empty-state" id="empty-state">
+      <h3>No upcoming slots available.</h3>
+      <p style="color:rgba(255,255,255,0.40);font-size:14px;margin-top:8px;">
+        <a href="/experience/sitar-the-complete-foundation">Join the waitlist</a> to be notified when new batches open.
+      </p>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="slots-grid" id="slots-grid"></div>
+
+    <!-- Success Screen -->
+    <div class="success-screen" id="success-screen">
+      <div class="success-inner">
+        <span class="success-checkmark">&#10003;</span>
+        <h2 class="success-title">Batch Confirmed</h2>
+        <p class="success-sub">Your enrollment is complete. Welcome to Sitara&#8482;.</p>
+        <div class="success-card" id="success-details"></div>
+        <p class="success-email-note">Your Google Meet link has been sent to your email. Check your inbox.</p>
+        <a href="/student-live-classes.html" class="success-dashboard-btn">Go to My Live Classes &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Bottom Bar -->
+  <div class="bottom-bar" id="bottom-bar">
+    <p class="bottom-bar-label" id="bottom-bar-label">No slot selected</p>
+    <button class="book-now-btn" id="book-now-btn">Book Now &rarr;</button>
+  </div>
+
+  <!-- Already Enrolled Modal -->
+  <div class="modal-overlay" id="enrolled-modal">
+    <div class="modal-box">
+      <div class="modal-icon">&#9733;</div>
+      <h2 class="modal-title">You&#39;re Already Enrolled</h2>
+      <p class="modal-body">
+        You&#39;re already enrolled in Sitara&#8482;. Visit your live classes dashboard to see your batch details and Google Meet link.
+        <br><br>
+        <a href="/student-live-classes.html">View My Live Classes &rarr;</a>
+      </p>
+      <button class="modal-close" onclick="closeModal('enrolled-modal')">Close</button>
+    </div>
+  </div>
+
+  <!-- Error Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Razorpay -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <!-- Site chrome -->
+  <script src="/assets/js/site-chrome.js"></script>
+
+  <script>
+    const COURSE_ID = 19;
+    let batches = [];
+    let selectedBatchId = null;
+    let selectedBatch = null;
+
+    // ─── Utilities ───────────────────────────────────────────────────────────
+
+    function getToken() {
+      return localStorage.getItem('archive_token');
+    }
+
+    function showToast(msg, duration = 4000) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), duration);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function formatDate(dateStr) {
+      // dateStr expected as YYYY-MM-DD or ISO string
+      try {
+        const d = new Date(dateStr + (dateStr.includes('T') ? '' : 'T00:00:00'));
+        return d.toLocaleDateString('en-IN', {
+          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        });
+      } catch (e) {
+        return dateStr;
+      }
+    }
+
+    // ─── Render Cards ────────────────────────────────────────────────────────
+
+    function renderCards(data) {
+      const grid = document.getElementById('slots-grid');
+      grid.innerHTML = '';
+
+      data.forEach(batch => {
+        const isFull = batch.seats_left <= 0;
+        const card = document.createElement('div');
+        card.className = 'slot-card' + (isFull ? ' full' : '');
+        card.dataset.batchId = batch.id;
+
+        card.innerHTML = `
+          <div class="card-batch-name">${escapeHtml(batch.batch_name)}</div>
+          <div class="card-date">${formatDate(batch.start_date)}</div>
+          <div class="card-time">${escapeHtml(batch.time_slot)}${batch.timezone ? ' &middot; ' + escapeHtml(batch.timezone) : ''}</div>
+          <div class="card-footer">
+            <span class="card-seats${isFull ? ' full-badge' : ''}">${isFull ? 'Full' : batch.seats_left + ' seat' + (batch.seats_left === 1 ? '' : 's') + ' left'}</span>
+            <button class="select-btn" ${isFull ? 'disabled' : ''} onclick="selectSlot(${batch.id})">${isFull ? 'Full' : 'Select This Slot'}</button>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      document.getElementById('loading-state').style.display = 'none';
+      grid.style.display = 'grid';
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ─── Select Slot ─────────────────────────────────────────────────────────
+
+    function selectSlot(batchId) {
+      const batch = batches.find(b => b.id === batchId);
+      if (!batch || batch.seats_left <= 0) return;
+
+      selectedBatchId = batchId;
+      selectedBatch = batch;
+
+      // Update card highlight
+      document.querySelectorAll('.slot-card').forEach(card => {
+        card.classList.toggle('selected', parseInt(card.dataset.batchId) === batchId);
+      });
+
+      // Update bottom bar
+      const bar = document.getElementById('bottom-bar');
+      const label = document.getElementById('bottom-bar-label');
+      label.innerHTML = `<strong>${escapeHtml(batch.batch_name)}</strong> &middot; ${formatDate(batch.start_date)} &middot; ${escapeHtml(batch.time_slot)}`;
+      bar.classList.add('visible');
+    }
+
+    // ─── Book Now ────────────────────────────────────────────────────────────
+
+    document.getElementById('book-now-btn').addEventListener('click', async () => {
+      if (!selectedBatchId) return;
+
+      const token = getToken();
+
+      if (!token) {
+        // Save selection and redirect to login
+        sessionStorage.setItem('sitar_batch_id', selectedBatchId);
+        window.location.href = '/signin.html?redirect=/sitar-slots.html';
+        return;
+      }
+
+      // Check enrollment
+      const btn = document.getElementById('book-now-btn');
+      btn.disabled = true;
+      btn.textContent = 'Checking...';
+
+      try {
+        const enrollRes = await fetch('/api/enrollments/me', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+
+        if (enrollRes.ok) {
+          const enrollData = await enrollRes.json();
+          const enrollments = enrollData.enrollments || enrollData || [];
+          const alreadyEnrolled = Array.isArray(enrollments)
+            ? enrollments.some(e => e.course_id === COURSE_ID)
+            : false;
+
+          if (alreadyEnrolled) {
+            document.getElementById('enrolled-modal').classList.add('open');
+            btn.disabled = false;
+            btn.textContent = 'Book Now →';
+            return;
+          }
+        }
+
+        // Start payment flow
+        btn.textContent = 'Preparing payment...';
+        await startPaymentFlow(token);
+
+      } catch (err) {
+        showToast('Something went wrong. Please try again.');
+        btn.disabled = false;
+        btn.textContent = 'Book Now →';
+      }
+    });
+
+    // ─── Payment Flow ────────────────────────────────────────────────────────
+
+    async function startPaymentFlow(token) {
+      const btn = document.getElementById('book-now-btn');
+
+      try {
+        // 1. Get Razorpay key
+        const configRes = await fetch('/api/public/config');
+        const configData = await configRes.json();
+        const rzpKey = (window.RZP_KEY) || configData.razorpay_key_id;
+
+        if (!rzpKey) throw new Error('Payment configuration unavailable.');
+
+        // 2. Get price
+        const priceRes = await fetch('/api/payments/course/' + COURSE_ID + '/price', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        const priceData = await priceRes.json();
+        const pricePaise = priceData.price_paise;
+
+        if (!pricePaise) throw new Error('Unable to fetch course price.');
+
+        // 3. Create order
+        const orderRes = await fetch('/api/payments/create-order', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+          },
+          body: JSON.stringify({ course_id: COURSE_ID })
+        });
+        const orderData = await orderRes.json();
+
+        if (!orderData.order_id) throw new Error(orderData.error || 'Failed to create order.');
+
+        btn.disabled = false;
+        btn.textContent = 'Book Now →';
+
+        // 4. Open Razorpay
+        const rzp = new window.Razorpay({
+          key: rzpKey,
+          order_id: orderData.order_id,
+          amount: pricePaise,
+          currency: 'INR',
+          name: 'The Foundation Room',
+          description: 'Sitara™ — Niladri Kumaar',
+          theme: { color: '#C8A84B' },
+          prefill: {},
+          handler: async function(response) {
+            const bookBtn = document.getElementById('book-now-btn');
+            bookBtn.disabled = true;
+            bookBtn.textContent = 'Confirming enrollment...';
+
+            try {
+              // 5. Verify payment
+              const vrRes = await fetch('/api/payments/verify', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({
+                  razorpay_order_id: response.razorpay_order_id,
+                  razorpay_payment_id: response.razorpay_payment_id,
+                  razorpay_signature: response.razorpay_signature,
+                  course_id: COURSE_ID
+                })
+              });
+              const vrData = await vrRes.json();
+
+              if (!vrData.enrollment_id) throw new Error(vrData.error || 'Payment verification failed.');
+
+              // 6. Select batch
+              await fetch('/api/batches/' + selectedBatchId + '/select', {
+                method: 'PATCH',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({ enrollment_id: vrData.enrollment_id })
+              });
+
+              // 7. Show success
+              showSuccess();
+
+            } catch (err) {
+              showToast(err.message || 'Enrollment failed. Please contact support.');
+              bookBtn.disabled = false;
+              bookBtn.textContent = 'Book Now →';
+            }
+          },
+          modal: {
+            ondismiss: function() {
+              btn.disabled = false;
+              btn.textContent = 'Book Now →';
+            }
+          }
+        });
+
+        rzp.open();
+
+      } catch (err) {
+        showToast(err.message || 'Payment setup failed. Please try again.');
+        btn.disabled = false;
+        btn.textContent = 'Book Now →';
+      }
+    }
+
+    // ─── Show Success ─────────────────────────────────────────────────────────
+
+    function showSuccess() {
+      // Hide grid, bottom bar
+      document.getElementById('slots-grid').style.display = 'none';
+      document.getElementById('bottom-bar').classList.remove('visible');
+
+      // Populate success card
+      const details = document.getElementById('success-details');
+      details.innerHTML = `
+        <div class="success-card-row">
+          <span class="success-card-label">Batch</span>
+          <span class="success-card-value">${escapeHtml(selectedBatch.batch_name)}</span>
+        </div>
+        <div class="success-card-row">
+          <span class="success-card-label">Date</span>
+          <span class="success-card-value">${formatDate(selectedBatch.start_date)}</span>
+        </div>
+        <div class="success-card-row">
+          <span class="success-card-label">Time</span>
+          <span class="success-card-value">${escapeHtml(selectedBatch.time_slot)}${selectedBatch.timezone ? ' &middot; ' + escapeHtml(selectedBatch.timezone) : ''}</span>
+        </div>
+      `;
+
+      document.getElementById('success-screen').classList.add('visible');
+
+      // Clear session storage
+      sessionStorage.removeItem('sitar_batch_id');
+    }
+
+    // ─── Init ────────────────────────────────────────────────────────────────
+
+    async function init() {
+      try {
+        const res = await fetch('/api/public/batches?course_id=' + COURSE_ID);
+        const data = await res.json();
+        batches = data.batches || [];
+
+        if (batches.length === 0) {
+          document.getElementById('loading-state').style.display = 'none';
+          document.getElementById('empty-state').style.display = 'block';
+          return;
+        }
+
+        renderCards(batches);
+
+        // Restore selection from sessionStorage (post-login redirect)
+        const savedId = sessionStorage.getItem('sitar_batch_id');
+        if (savedId) {
+          const id = parseInt(savedId);
+          const batch = batches.find(b => b.id === id);
+          if (batch && batch.seats_left > 0) {
+            selectSlot(id);
+          }
+        }
+
+      } catch (err) {
+        document.getElementById('loading-state').style.display = 'none';
+        document.getElementById('empty-state').style.display = 'block';
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

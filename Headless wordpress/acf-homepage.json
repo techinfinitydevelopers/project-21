@@ -1,0 +1,488 @@
+[
+  {
+    "key": "group_homepage_sections",
+    "title": "Homepage Sections",
+    "fields": [
+      {
+        "key": "field_flexible_sections",
+        "label": "Page Sections",
+        "name": "page_sections",
+        "type": "flexible_content",
+        "graphql_field_name": "pageSections",
+        "show_in_graphql": true,
+        "layouts": {
+          "layout_hero": {
+            "key": "layout_hero",
+            "name": "hero",
+            "label": "Hero",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_hero_eyebrow",
+                "label": "Eyebrow Text",
+                "name": "eyebrow",
+                "type": "text",
+                "graphql_field_name": "eyebrow",
+                "show_in_graphql": true
+              },
+              {
+                "key": "field_hero_heading",
+                "label": "Heading",
+                "name": "heading",
+                "type": "text",
+                "graphql_field_name": "heading",
+                "show_in_graphql": true,
+                "required": 1
+              },
+              {
+                "key": "field_hero_subheading",
+                "label": "Subheading",
+                "name": "subheading",
+                "type": "textarea",
+                "graphql_field_name": "subheading",
+                "show_in_graphql": true,
+                "rows": 3
+              },
+              {
+                "key": "field_hero_cta_label",
+                "label": "CTA Label",
+                "name": "cta_label",
+                "type": "text",
+                "graphql_field_name": "ctaLabel",
+                "show_in_graphql": true
+              },
+              {
+                "key": "field_hero_cta_url",
+                "label": "CTA URL",
+                "name": "cta_url",
+                "type": "url",
+                "graphql_field_name": "ctaUrl",
+                "show_in_graphql": true
+              },
+              {
+                "key": "field_hero_background_image",
+                "label": "Background Image",
+                "name": "background_image",
+                "type": "image",
+                "return_format": "array",
+                "graphql_field_name": "backgroundImage",
+                "show_in_graphql": true
+              },
+              {
+                "key": "field_hero_video_url",
+                "label": "Background Video URL",
+                "name": "video_url",
+                "type": "url",
+                "graphql_field_name": "videoUrl",
+                "show_in_graphql": true
+              }
+            ]
+          },
+          "layout_features": {
+            "key": "layout_features",
+            "name": "features",
+            "label": "Features",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_features_heading",
+                "label": "Section Heading",
+                "name": "heading",
+                "type": "text",
+                "graphql_field_name": "heading",
+                "show_in_graphql": true
+              },
+              {
+                "key": "field_features_subheading",
+                "label": "Section Subheading",
+                "name": "subheading",
+                "type": "textarea",
+                "graphql_field_name": "subheading",
+                "show_in_graphql": true
+              },
+              {
+                "key": "field_features_items",
+                "label": "Features",
+                "name": "features",
+                "type": "repeater",
+                "graphql_field_name": "features",
+                "show_in_graphql": true,
+                "min": 1,
+                "max": 12,
+                "layout": "block",
+                "sub_fields": [
+                  {
+                    "key": "field_feature_icon",
+                    "label": "Icon",
+                    "name": "icon",
+                    "type": "image",
+                    "return_format": "array",
+                    "graphql_field_name": "icon",
+                    "show_in_graphql": true
+                  },
+                  {
+                    "key": "field_feature_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "text",
+                    "graphql_field_name": "title",
+                    "show_in_graphql": true,
+                    "required": 1
+                  },
+                  {
+                    "key": "field_feature_description",
+                    "label": "Description",
+                    "name": "description",
+                    "type": "textarea",
+                    "graphql_field_name": "description",
+                    "show_in_graphql": true,
+                    "rows": 3
+                  }
+                ]
+              }
+            ]
+          },
+          "layout_stats": {
+            "key": "layout_stats",
+            "name": "stats",
+            "label": "Stats",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_stats_heading",
+                "label": "Section Heading",
+                "name": "heading",
+                "type": "text",
+                "graphql_field_name": "heading",
+                "show_in_graphql": true
+              },
+              {
+                "key": "field_stats_background_color",
+                "label": "Background Color",
+                "name": "background_color",
+                "type": "color_picker",
+                "graphql_field_name": "backgroundColor",
+                "show_in_graphql": true
+              },
+              {
+                "key": "field_stats_items",
+                "label": "Stats",
+                "name": "stats",
+                "type": "repeater",
+                "graphql_field_name": "stats",
+                "show_in_graphql": true,
+                "min": 1,
+                "max": 8,
+                "layout": "table",
+                "sub_fields": [
+                  {
+                    "key": "field_stat_value",
+                    "label": "Value",
+                    "name": "value",
+                    "type": "text",
+                    "graphql_field_name": "value",
+                    "show_in_graphql": true,
+                    "required": 1,
+                    "placeholder": "e.g. 10,000+"
+                  },
+                  {
+                    "key": "field_stat_label",
+                    "label": "Label",
+                    "name": "label",
+                    "type": "text",
+                    "graphql_field_name": "label",
+                    "show_in_graphql": true,
+                    "required": 1
+                  },
+                  {
+                    "key": "field_stat_description",
+                    "label": "Description",
+                    "name": "description",
+                    "type": "text",
+                    "graphql_field_name": "description",
+                    "show_in_graphql": true
+                  }
+                ]
+              }
+            ]
+          },
+          "layout_gallery": {
+            "key": "layout_gallery",
+            "name": "gallery",
+            "label": "Gallery",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_gallery_heading",
+                "label": "Section Heading",
+                "name": "heading",
+                "type": "text",
+                "graphql_field_name": "heading",
+                "show_in_graphql": true
+              },
+              {
+                "key": "field_gallery_layout",
+                "label": "Layout Style",
+                "name": "layout_style",
+                "type": "select",
+                "graphql_field_name": "layoutStyle",
+                "show_in_graphql": true,
+                "choices": {
+                  "grid": "Grid",
+                  "masonry": "Masonry",
+                  "carousel": "Carousel"
+                },
+                "default_value": "grid"
+              },
+              {
+                "key": "field_gallery_columns",
+                "label": "Columns",
+                "name": "columns",
+                "type": "number",
+                "graphql_field_name": "columns",
+                "show_in_graphql": true,
+                "default_value": 3,
+                "min": 2,
+                "max": 6
+              },
+              {
+                "key": "field_gallery_items",
+                "label": "Images",
+                "name": "images",
+                "type": "repeater",
+                "graphql_field_name": "images",
+                "show_in_graphql": true,
+                "min": 1,
+                "layout": "block",
+                "sub_fields": [
+                  {
+                    "key": "field_gallery_image",
+                    "label": "Image",
+                    "name": "image",
+                    "type": "image",
+                    "return_format": "array",
+                    "graphql_field_name": "image",
+                    "show_in_graphql": true,
+                    "required": 1
+                  },
+                  {
+                    "key": "field_gallery_caption",
+                    "label": "Caption",
+                    "name": "caption",
+                    "type": "text",
+                    "graphql_field_name": "caption",
+                    "show_in_graphql": true
+                  },
+                  {
+                    "key": "field_gallery_alt",
+                    "label": "Alt Text",
+                    "name": "alt_text",
+                    "type": "text",
+                    "graphql_field_name": "altText",
+                    "show_in_graphql": true
+                  }
+                ]
+              }
+            ]
+          },
+          "layout_testimonials": {
+            "key": "layout_testimonials",
+            "name": "testimonials",
+            "label": "Testimonials",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_testimonials_heading",
+                "label": "Section Heading",
+                "name": "heading",
+                "type": "text",
+                "graphql_field_name": "heading",
+                "show_in_graphql": true
+              },
+              {
+                "key": "field_testimonials_display_style",
+                "label": "Display Style",
+                "name": "display_style",
+                "type": "select",
+                "graphql_field_name": "displayStyle",
+                "show_in_graphql": true,
+                "choices": {
+                  "slider": "Slider",
+                  "grid": "Grid",
+                  "single": "Single Featured"
+                },
+                "default_value": "slider"
+              },
+              {
+                "key": "field_testimonials_items",
+                "label": "Testimonials",
+                "name": "testimonials",
+                "type": "repeater",
+                "graphql_field_name": "testimonials",
+                "show_in_graphql": true,
+                "min": 1,
+                "layout": "block",
+                "sub_fields": [
+                  {
+                    "key": "field_testimonial_quote",
+                    "label": "Quote",
+                    "name": "quote",
+                    "type": "textarea",
+                    "graphql_field_name": "quote",
+                    "show_in_graphql": true,
+                    "required": 1,
+                    "rows": 4
+                  },
+                  {
+                    "key": "field_testimonial_author_name",
+                    "label": "Author Name",
+                    "name": "author_name",
+                    "type": "text",
+                    "graphql_field_name": "authorName",
+                    "show_in_graphql": true,
+                    "required": 1
+                  },
+                  {
+                    "key": "field_testimonial_author_title",
+                    "label": "Author Title / Company",
+                    "name": "author_title",
+                    "type": "text",
+                    "graphql_field_name": "authorTitle",
+                    "show_in_graphql": true
+                  },
+                  {
+                    "key": "field_testimonial_author_avatar",
+                    "label": "Author Avatar",
+                    "name": "author_avatar",
+                    "type": "image",
+                    "return_format": "array",
+                    "graphql_field_name": "authorAvatar",
+                    "show_in_graphql": true
+                  },
+                  {
+                    "key": "field_testimonial_rating",
+                    "label": "Star Rating",
+                    "name": "rating",
+                    "type": "number",
+                    "graphql_field_name": "rating",
+                    "show_in_graphql": true,
+                    "min": 1,
+                    "max": 5,
+                    "default_value": 5
+                  }
+                ]
+              }
+            ]
+          },
+          "layout_cta": {
+            "key": "layout_cta",
+            "name": "cta",
+            "label": "Call to Action",
+            "display": "block",
+            "sub_fields": [
+              {
+                "key": "field_cta_heading",
+                "label": "Heading",
+                "name": "heading",
+                "type": "text",
+                "graphql_field_name": "heading",
+                "show_in_graphql": true,
+                "required": 1
+              },
+              {
+                "key": "field_cta_subheading",
+                "label": "Subheading",
+                "name": "subheading",
+                "type": "textarea",
+                "graphql_field_name": "subheading",
+                "show_in_graphql": true,
+                "rows": 2
+              },
+              {
+                "key": "field_cta_primary_label",
+                "label": "Primary Button Label",
+                "name": "primary_label",
+                "type": "text",
+                "graphql_field_name": "primaryLabel",
+                "show_in_graphql": true
+              },
+              {
+                "key": "field_cta_primary_url",
+                "label": "Primary Button URL",
+                "name": "primary_url",
+                "type": "url",
+                "graphql_field_name": "primaryUrl",
+                "show_in_graphql": true
+              },
+              {
+                "key": "field_cta_secondary_label",
+                "label": "Secondary Button Label",
+                "name": "secondary_label",
+                "type": "text",
+                "graphql_field_name": "secondaryLabel",
+                "show_in_graphql": true
+              },
+              {
+                "key": "field_cta_secondary_url",
+                "label": "Secondary Button URL",
+                "name": "secondary_url",
+                "type": "url",
+                "graphql_field_name": "secondaryUrl",
+                "show_in_graphql": true
+              },
+              {
+                "key": "field_cta_background_image",
+                "label": "Background Image",
+                "name": "background_image",
+                "type": "image",
+                "return_format": "array",
+                "graphql_field_name": "backgroundImage",
+                "show_in_graphql": true
+              },
+              {
+                "key": "field_cta_background_color",
+                "label": "Background Color",
+                "name": "background_color",
+                "type": "color_picker",
+                "graphql_field_name": "backgroundColor",
+                "show_in_graphql": true
+              },
+              {
+                "key": "field_cta_style",
+                "label": "CTA Style",
+                "name": "cta_style",
+                "type": "select",
+                "graphql_field_name": "ctaStyle",
+                "show_in_graphql": true,
+                "choices": {
+                  "centered": "Centered",
+                  "split": "Split (text left, button right)",
+                  "card": "Card with Background"
+                },
+                "default_value": "centered"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page_type",
+          "operator": "==",
+          "value": "front_page"
+        }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "Flexible content sections for the homepage landing page.",
+    "show_in_graphql": true,
+    "graphql_field_name": "homepageSections"
+  }
+]

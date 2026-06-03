@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="description" content="MAST! Masala — Rich, Regal, and Pure. 60+ years of authentic spice heritage from Gujarat." />
+<title>MAST! Masala — Rich, Regal, and Pure.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Playfair+Display:ital,wght@0,500;0,700;1,700&family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#" class="nav__brand" aria-label="MAST! Masala home">
+      <span class="logo-badge">MAST<span class="logo-badge__bang">!</span></span>
+    </a>
+    <nav class="nav__menu" aria-label="Primary">
+      <a href="#story">Our Story</a>
+      <a href="#products">Products</a>
+      <a href="#recipes">Recipes</a>
+      <a href="#did-you-know">Did You Know</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#products" class="nav__cta btn btn--primary">Shop Now</a>
+    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ===== 1. HERO — Cinematic curtain reveal ===== -->
+<section class="hero" id="hero">
+  <div class="hero__curtain hero__curtain--left"></div>
+  <div class="hero__curtain hero__curtain--right"></div>
+  <div class="hero__smoke" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="hero__inner">
+    <p class="hero__eyebrow">— Since 1960 · Jhaveri Spices ·</p>
+    <h1 class="hero__title">
+      <span class="line"><em>Rich,</em></span>
+      <span class="line"><em>Regal,</em></span>
+      <span class="line">and <em>Pure.</em></span>
+    </h1>
+    <p class="hero__sub">From aroma to flavour — <strong>MAST!</strong> Masala makes every recipe complete.</p>
+    <div class="hero__cta">
+      <a href="#products" class="btn btn--primary btn--lg">Explore Range</a>
+      <a href="#story" class="btn btn--ghost btn--lg">Our Heritage →</a>
+    </div>
+  </div>
+  <div class="hero__pack" data-parallax="0.2">
+    <div class="hero__pack-shell" data-img="hero-pack">
+      <span class="img-ph">Hero Pack Image</span>
+    </div>
+  </div>
+  <div class="hero__spices" aria-hidden="true">
+    <span class="spice spice--1"></span>
+    <span class="spice spice--2"></span>
+    <span class="spice spice--3"></span>
+    <span class="spice spice--4"></span>
+    <span class="spice spice--5"></span>
+  </div>
+  <a class="hero__scroll" href="#story" aria-label="Scroll">
+    <span class="hero__scroll-dot"></span>
+    <span class="hero__scroll-text">Scroll</span>
+  </a>
+</section>
+
+<!-- ===== 2. MARQUEE STRIP ===== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>★ The Purest Flavour</span>
+    <span>★ 60+ Years Heritage</span>
+    <span>★ No Artificial Colour</span>
+    <span>★ Rich Aroma · Natural</span>
+    <span>★ Toh Khana Ho Khaasi</span>
+    <span>★ The Purest Flavour</span>
+    <span>★ 60+ Years Heritage</span>
+    <span>★ No Artificial Colour</span>
+    <span>★ Rich Aroma · Natural</span>
+    <span>★ Toh Khana Ho Khaasi</span>
+  </div>
+</div>
+
+<!-- ===== 3. HERITAGE / STORY — Split with counter reveal ===== -->
+<section class="story section" id="story">
+  <div class="container story__grid">
+    <div class="story__media reveal" data-reveal="left">
+      <div class="story__frame" data-img="story-1">
+        <span class="img-ph">Founder / Heritage Image</span>
+      </div>
+      <div class="story__badge">
+        <span class="story__badge-num" data-count="60">0</span>
+        <span class="story__badge-plus">+</span>
+        <span class="story__badge-label">Years of Spice<br>Heritage</span>
+      </div>
+    </div>
+    <div class="story__copy reveal" data-reveal="right">
+      <p class="eyebrow">— Our Story</p>
+      <h2 class="h2">A legacy of <em>spice,</em> rooted in <em>Gujarat.</em></h2>
+      <p class="lead">Following the legacy of his late father <strong>Shri Ramanlal J. Jhaveri</strong> from Chorwad, Junagadh, Gujarat — Mr. Kailash Ramanlal Jhaveri now leads <strong>Jhaveri Spices Pvt. Ltd.</strong></p>
+      <p>Founded on March 3rd, 2020, JSPL builds on six decades of expertise in spice procurement, production, and craft — delivering fresh, pure, and authentic flavour to every Indian kitchen.</p>
+      <div class="story__stats">
+        <div><span class="num">60+</span><span class="lbl">Years</span></div>
+        <div><span class="num">10+</span><span class="lbl">Masalas</span></div>
+        <div><span class="num">100%</span><span class="lbl">Pure</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. PRODUCTS — Grid with hover reveal ===== -->
+<section class="products section section--dark" id="products">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow eyebrow--light">— Our Range</p>
+      <h2 class="h2 h2--light">Ten masalas. <em>One mast flavour.</em></h2>
+      <p class="lead lead--light">Carefully selected, slow-roasted, perfectly blended — for every Indian recipe.</p>
+    </div>
+    <div class="products__grid">
+      <!-- Cards -->
+      <article class="pcard reveal" data-reveal="up" style="--i:0">
+        <div class="pcard__img" data-img="prod-shahi"><span class="img-ph">Shahi Chicken</span></div>
+        <div class="pcard__body">
+          <h3>Shahi Chicken Masala</h3>
+          <p>Royal blend for a regal curry.</p>
+          <span class="pcard__cta">Shop →</span>
+        </div>
+      </article>
+      <article class="pcard reveal" data-reveal="up" style="--i:1">
+        <div class="pcard__img" data-img="prod-tandoori"><span class="img-ph">Tandoori Chicken</span></div>
+        <div class="pcard__body">
+          <h3>Tandoori Chicken Masala</h3>
+          <p>Real tandoori, packed in.</p>
+          <span class="pcard__cta">Shop →</span>
+        </div>
+      </article>
+      <article class="pcard reveal" data-reveal="up" style="--i:2">
+        <div class="pcard__img" data-img="prod-pavbhaji"><span class="img-ph">Pav Bhaji</span></div>
+        <div class="pcard__body">
+          <h3>Pav Bhaji Tayyaari</h3>
+          <p>Mumbai's favourite, on your plate.</p>
+          <span class="pcard__cta">Shop →</span>
+        </div>
+      </article>
+      <article class="pcard reveal" data-reveal="up" style="--i:3">
+        <div class="pcard__img" data-img="prod-sambhar"><span class="img-ph">Sambhar</span></div>
+        <div class="pcard__body">
+          <h3>Sambhar Masala</h3>
+          <p>South Indian soul in every spoon.</p>
+          <span class="pcard__cta">Shop →</span>
+        </div>
+      </article>
+      <article class="pcard reveal" data-reveal="up" style="--i:4">
+        <div class="pcard__img" data-img="prod-hing"><span class="img-ph">Hing</span></div>
+        <div class="pcard__body">
+          <h3>Mast Hing</h3>
+          <p>A tiny pinch. Mighty flavour.</p>
+          <span class="pcard__cta">Shop →</span>
+        </div>
+      </article>
+      <article class="pcard reveal" data-reveal="up" style="--i:5">
+        <div class="pcard__img" data-img="prod-turmeric"><span class="img-ph">Turmeric</span></div>
+        <div class="pcard__body">
+          <h3>Haldi / Turmeric</h3>
+          <p>Sunshine yellow. Pure goodness.</p>
+          <span class="pcard__cta">Shop →</span>
+        </div>
+      </article>
+      <article class="pcard reveal" data-reveal="up" style="--i:6">
+        <div class="pcard__img" data-img="prod-garam"><span class="img-ph">Rajwadi Garam</span></div>
+        <div class="pcard__body">
+          <h3>Rajwadi Garam Masala</h3>
+          <p>Royal warmth in every dish.</p>
+          <span class="pcard__cta">Shop →</span>
+        </div>
+      </article>
+      <article class="pcard reveal" data-reveal="up" style="--i:7">
+        <div class="pcard__img" data-img="prod-biryani"><span class="img-ph">Biryani</span></div>
+        <div class="pcard__body">
+          <h3>Biryani Masala</h3>
+          <p>Rainy day cravings? Solved.</p>
+          <span class="pcard__cta">Shop →</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. RECIPE SPOTLIGHT — Sticky scroll ===== -->
+<section class="spotlight section" id="recipes">
+  <div class="container">
+    <div class="spotlight__head">
+      <p class="eyebrow">— Recipes</p>
+      <h2 class="h2">Tiny pinch. <em>Mighty flavour.</em></h2>
+    </div>
+    <div class="spotlight__grid">
+      <figure class="spotlight__card reveal" data-reveal="up">
+        <div class="spotlight__img" data-img="recipe-biryani"><span class="img-ph">Biryani</span></div>
+        <figcaption><h4>Biryani Night</h4><p>Layered, aromatic, royal.</p></figcaption>
+      </figure>
+      <figure class="spotlight__card reveal" data-reveal="up" style="--i:1">
+        <div class="spotlight__img" data-img="recipe-pavbhaji"><span class="img-ph">Pav Bhaji</span></div>
+        <figcaption><h4>Pav Bhaji Evenings</h4><p>Street-style, home-made.</p></figcaption>
+      </figure>
+      <figure class="spotlight__card reveal" data-reveal="up" style="--i:2">
+        <div class="spotlight__img" data-img="recipe-tandoori"><span class="img-ph">Tandoori</span></div>
+        <figcaption><h4>Tandoori Weekend</h4><p>Smoky, fiery, festive.</p></figcaption>
+      </figure>
+      <figure class="spotlight__card reveal" data-reveal="up" style="--i:3">
+        <div class="spotlight__img" data-img="recipe-sambhar"><span class="img-ph">Sambhar</span></div>
+        <figcaption><h4>South Soul</h4><p>Sambhar &amp; rice comfort.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. MYTH vs FACT — Flip cards ===== -->
+<section class="myth section section--cream" id="did-you-know">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow">— Did You Know</p>
+      <h2 class="h2">Myth vs <em>Fact.</em></h2>
+      <p class="lead">Hover or tap a card to reveal the truth behind every spice.</p>
+    </div>
+    <div class="myth__grid">
+      <div class="flipcard reveal" data-reveal="up" tabindex="0">
+        <div class="flipcard__inner">
+          <div class="flipcard__face flipcard__face--front">
+            <span class="flipcard__tag">Myth</span>
+            <p>"Bigger pack = better masala."</p>
+          </div>
+          <div class="flipcard__face flipcard__face--back">
+            <span class="flipcard__tag flipcard__tag--ok">Fact</span>
+            <p>A pack may look small but holds the most harmony — freshness over volume.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flipcard reveal" data-reveal="up" style="--i:1" tabindex="0">
+        <div class="flipcard__inner">
+          <div class="flipcard__face flipcard__face--front">
+            <span class="flipcard__tag">Myth</span>
+            <p>"Bright colour means tasty masala."</p>
+          </div>
+          <div class="flipcard__face flipcard__face--back">
+            <span class="flipcard__tag flipcard__tag--ok">Fact</span>
+            <p>MAST! uses no artificial colour — flavour comes from real fennel, cardamom &amp; whole spices.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flipcard reveal" data-reveal="up" style="--i:2" tabindex="0">
+        <div class="flipcard__inner">
+          <div class="flipcard__face flipcard__face--front">
+            <span class="flipcard__tag">Myth</span>
+            <p>"All garam masala tastes the same."</p>
+          </div>
+          <div class="flipcard__face flipcard__face--back">
+            <span class="flipcard__tag flipcard__tag--ok">Fact</span>
+            <p>Our Rajwadi blend is slow-roasted in small batches — the difference hits at first whiff.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. TRUST STRIP — Feature icons ===== -->
+<section class="trust section" id="trust">
+  <div class="container">
+    <div class="trust__grid">
+      <div class="trust__item reveal" data-reveal="up">
+        <div class="trust__icon">★</div>
+        <h4>Pure &amp; Authentic</h4>
+        <p>Sourced directly. Roasted with care.</p>
+      </div>
+      <div class="trust__item reveal" data-reveal="up" style="--i:1">
+        <div class="trust__icon">✦</div>
+        <h4>No Artificial Colour</h4>
+        <p>Real flavour, real aroma. Always.</p>
+      </div>
+      <div class="trust__item reveal" data-reveal="up" style="--i:2">
+        <div class="trust__icon">◆</div>
+        <h4>60+ Years Legacy</h4>
+        <p>A family craft, perfected since 1960.</p>
+      </div>
+      <div class="trust__item reveal" data-reveal="up" style="--i:3">
+        <div class="trust__icon">▲</div>
+        <h4>Made for Every Recipe</h4>
+        <p>Biryani to bhaji — we've got the masala.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8. FESTIVE CTA — Parallax band ===== -->
+<section class="festive section">
+  <div class="festive__bg" data-img="festive-bg"></div>
+  <div class="festive__veil"></div>
+  <div class="container festive__inner">
+    <p class="eyebrow eyebrow--light">— This Festive Season</p>
+    <h2 class="h2 h2--light">Toh khana ho <em>khaasi.</em></h2>
+    <p class="lead lead--light">Diwali. Pongal. Eid. Whatever you cook — make it MAST!</p>
+    <div class="festive__cta">
+      <a href="#products" class="btn btn--primary btn--lg">Shop the Range</a>
+      <a href="#contact" class="btn btn--outline btn--lg">Find a Store</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9. SOCIAL FEED ===== -->
+<section class="social section section--cream">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow">— @mast.masala</p>
+      <h2 class="h2">From our kitchen <em>to yours.</em></h2>
+    </div>
+    <div class="social__grid">
+      <a href="#" class="social__cell" data-img="social-1"><span class="img-ph">Post 1</span></a>
+      <a href="#" class="social__cell" data-img="social-2"><span class="img-ph">Post 2</span></a>
+      <a href="#" class="social__cell" data-img="social-3"><span class="img-ph">Post 3</span></a>
+      <a href="#" class="social__cell" data-img="social-4"><span class="img-ph">Post 4</span></a>
+      <a href="#" class="social__cell" data-img="social-5"><span class="img-ph">Post 5</span></a>
+      <a href="#" class="social__cell" data-img="social-6"><span class="img-ph">Post 6</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 10. FOOTER ===== -->
+<footer class="footer" id="contact">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <span class="logo-badge logo-badge--lg">MAST<span class="logo-badge__bang">!</span></span>
+      <p>Rich, Regal, and Pure.<br>Jhaveri Spices Pvt. Ltd. — since 1960.</p>
+    </div>
+    <div class="footer__col">
+      <h5>Explore</h5>
+      <a href="#story">Our Story</a>
+      <a href="#products">Products</a>
+      <a href="#recipes">Recipes</a>
+      <a href="#did-you-know">Did You Know</a>
+    </div>
+    <div class="footer__col">
+      <h5>Connect</h5>
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">YouTube</a>
+      <a href="mailto:hello@mastmasala.in">hello@mastmasala.in</a>
+    </div>
+    <div class="footer__col footer__news">
+      <h5>Stay Mast!</h5>
+      <p>Recipes, festive specials, new launches.</p>
+      <form class="news" onsubmit="event.preventDefault();this.querySelector('button').innerText='Subscribed ✓';">
+        <input type="email" placeholder="Your email" required aria-label="Email">
+        <button class="btn btn--primary">Join →</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer__bar container">
+    <small>© <span id="yr"></span> Jhaveri Spices Pvt. Ltd. All rights reserved.</small>
+    <small>Made with ♥ in Gujarat, India.</small>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

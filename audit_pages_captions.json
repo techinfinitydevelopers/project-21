@@ -1,0 +1,73 @@
+{
+  "about-desktop-00": "Top of About Us. Hero red headline 'Crafting Everyday Essentials with Care' + KNOW MORE button, image carousel below. Headline + body text look fine.",
+  "about-desktop-01": "Intro paragraph 'Crystal, synonymous with durability and innovation…' centered above a wide lifestyle photo. Body text width is OK but the photo below feels cropped at the top.",
+  "about-desktop-02": "Stats strip — 49+ Years of Experience / 1970+ Employees / 985+ Products / 10+ Cr Satisfied Customers. Stats numbers DO NOT MATCH the mobile version of the same section (mobile shows 1980 / 990 / 10Cr). Same page should not change numbers across viewports.",
+  "about-desktop-03": "Vision / Mission / Values panel — red column on the left lists 'Our Vision / Mission / Values' but only 'Our Vision' has visible weight; 'Mission' and 'Values' are barely readable white-on-red. Looks like missing items, not tabs.",
+  "about-desktop-04": "Same panel after small scroll — still no visual indicator that Mission / Values are clickable. The badge on the right ('Purposeful innovation for modern living') sits alone with too much surrounding space.",
+  "about-desktop-05": "Mission tab content visible — body text 'Crafting quality and design that stand the test of time…' But the chairman image stays the SAME as on the Vision tab — the visual does not change with the tab.",
+  "about-desktop-06": "Journey timeline. Cards 'The Beginning In 1971' / 'The Piezoelectric…' / next — left red side panel ('The Journey of Five Decades') has bullet points but the cards on the right are different heights, third card body looks cut.",
+  "about-desktop-07": "'Nurturing Livelihoods, Supporting Sustainability' section + GET IN TOUCH button. Below it 'We are here to help you with' 3-card grid (Bulk Enquiry / Export Enquiry / Distribution Partnership). Layout is clean here.",
+  "about-desktop-08": "Accreditations & Certifications carousel — PROBLEM: the certificate is a DUMMY placeholder. Issued to 'Kristen Kennedy' signed by 'Chris Kah' for 'E-Commerce Marketing Master' course. Must be replaced with real certificates.",
+  "about-desktop-09": "Carousel arrows above a duplicate red CTA. The page is ending with the SAME hero heading 'Crafting Everyday Essentials with Care' that opened it — feels redundant.",
+  "about-desktop-10": "Footer view. Stray red arrow buttons (left / right) sitting alone above the CTA — looks like leftover carousel controls. Footer columns OK.",
+
+  "about-tablet-00": "Top of About Us at 820 px. Hero heading + body OK, image carousel below crops the side cards — only the middle image is fully visible.",
+  "about-tablet-01": "Intro paragraph + photo — image fills width OK but feels too compressed vertically at this width.",
+  "about-tablet-02": "Stats strip — at this width stat number and label sit on top of each other but spacing is tight; '985+ Products' and '10+ Cr Satisfied Customers' touch the right edge.",
+  "about-tablet-03": "'Nurturing Livelihoods' + 'We are here to help you with' cards. At this width the 3-card grid drops to 2-up — the third card ('Distribution Partnership') is orphaned on a new row alone.",
+  "about-tablet-04": "Accreditations carousel — same dummy certificate visible. Carousel arrow placement also feels off.",
+  "about-tablet-05": "Bottom red CTA + footer top. The red CTA uses two-column model image but the right side is cut due to width — image partially clipped.",
+  "about-tablet-06": "Footer bottom. 'Terms Condition' link is being clipped by the WhatsApp floating button on the right.",
+
+  "about-mobile-00": "Top of About Us mobile. Heading + paragraph + KNOW MORE button are clean. Below: image carousel — the previous and next cards are cut so only the middle card is fully visible.",
+  "about-mobile-01": "Intro lifestyle photo — full width OK.",
+  "about-mobile-02": "Stats strip on mobile — values shown are 49+ / 1980+ / 990+ / 10Cr. These DO NOT MATCH the desktop values for the same page (desktop says 1970 / 985 / 10+Cr). Content must be single-source.",
+  "about-mobile-03": "Vision panel — only 'Our Vision' is visible. 'Mission' and 'Values' are not shown at all, no indication that more tabs exist. User can miss the rest of the section entirely.",
+  "about-mobile-04": "Chairman image inside Vision card — fills width but the body text below is too tight against the photo.",
+  "about-mobile-05": "Timeline cards stack vertically — first card ('The Beginning In 1971') is fine but the next card image quality looks low.",
+  "about-mobile-06": "'Nurturing Livelihoods' headline + image + GET IN TOUCH. OK.",
+  "about-mobile-07": "Enquiry tiles stack vertically — fine.",
+  "about-mobile-08": "Accreditations on mobile — same dummy certificate shows here too.",
+  "about-mobile-09": "Bottom CTA repeats the hero headline 'Crafting Everyday Essentials with Care'. Feels redundant on a short mobile page.",
+  "about-mobile-10": "Footer on mobile. Standard structure but the WhatsApp FAB sits on top of the bottom rights links again.",
+
+  "contact-desktop-00": "Contact Us – top. Page title 'Contact Us', Get In Touch form on the right with First/Last name, Mobile, Email, Requirement and Submit. Left side has Contact Information + email + phone + 2 addresses + social media.",
+  "contact-desktop-01": "Scroll just below the form. PROBLEM: the area where the map should render is almost entirely empty grey — the embed is broken / not sized properly on desktop.",
+  "contact-desktop-02": "Further scroll into the map area. Only a small fragment of the Google Map (showing 'The Leela Resort Style B…' label) is visible centered. The rest is empty grey — confirms the desktop map iframe sizing is broken.",
+
+  "contact-tablet-00": "Contact Us at 820 px. Form takes full width, Submit button red is fine. Below it the Contact Information block with email, phone, two addresses and social icons. Layout works at this width.",
+  "contact-tablet-01": "Map at tablet width renders correctly — the entire Crystal Cook-N-Serve location with surrounding streets is visible. Confirms the broken-map issue is desktop-only.",
+  "contact-tablet-02": "Footer on tablet. Standard, but 'Terms Condit…' is partially hidden by WhatsApp FAB.",
+
+  "contact-mobile-00": "Contact Us mobile – top. Page title fine. Form stacks vertically. Inputs are tall, labels small.",
+  "contact-mobile-01": "Form middle — Mobile No + Email + Requirement. Spacing between fields looks generous which is fine.",
+  "contact-mobile-02": "Below Submit — Contact Information block with email, phone, two addresses. Map renders correctly on mobile.",
+  "contact-mobile-03": "Map area on mobile — full-width and clear. Footer below standard.",
+
+  "archive-desktop-00": "PRODUCT ARCHIVE COMPLETELY BROKEN. URL is /product-category/non-stick/ but the page shows the WordPress default fallback: 'Recent Posts', 'Most Used Categories' (Crystal / Crystalina / Valmate / Sparkmate), 'Archives → Try looking in the monthly archives.', 'Select Month' dropdown. There are zero products on the page.",
+  "archive-desktop-01": "Continuation of the same broken state. Below the WP widget area the page jumps straight to the footer, leaving a large empty band. Same on every product category URL.",
+
+  "archive-tablet-00": "Tablet — same broken state. WP widget list visible at the top of the page, no products.",
+  "archive-tablet-01": "Tablet — footer area; the body content above is too thin so the page looks empty.",
+
+  "archive-mobile-00": "Mobile — even more telling. Page literally says 'It looks like nothing was found at this location. Maybe try one of the links below or a search?' followed by a search box, then the same widget list. This is the default WordPress 404 / not-found template, not a product category page.",
+  "archive-mobile-01": "Mobile scrolled further — footer block with no products in between.",
+
+  "product-desktop-00": "Single product / listing template at /product/. Hero banner at top has a BROKEN background image (broken-image icon at top-left) with the heading 'Mixer Grinder'. Below it product cards begin but every card image is also broken.",
+  "product-desktop-01": "Three product cards visible — all images are broken, every card title is the same placeholder 'Crystal 1000 Watts Endura Pro Mixer Grinder with 6 Jars', every Size / Type field says 'Lorem ipsum'. Same SEND REQUEST + VIEW MORE buttons.",
+  "product-desktop-02": "FAQ section below the products is also placeholder — 'Section 1, Section 2 … Section 6' accordions with 'Lorem ipsum dolor sit amet…' body text.",
+  "product-desktop-03": "End of page on desktop — duplicate content / call to action; no actual product data anywhere.",
+
+  "product-tablet-00": "Tablet — same broken hero banner with broken-image icon and 'Mixer Grinder' heading. Cards below also broken.",
+  "product-tablet-01": "Cards drop to 2-up on tablet. Empty image area at the top of each card is very tall (~280 px) because there is no image to render — placeholder leaves a big white box.",
+  "product-tablet-02": "FAQ at tablet — same Lorem ipsum content.",
+  "product-tablet-03": "Footer area on tablet — Terms Condition link is again clipped by WhatsApp FAB.",
+
+  "product-mobile-00": "Mobile — broken banner image clearly visible at top-left as a small icon. 'Mixer Grinder' heading is fine but the visual context behind it is missing.",
+  "product-mobile-01": "First product card — broken image area is even taller proportionally on mobile.",
+  "product-mobile-02": "Card content visible — 'Crystal 1000 Watts Endura Pro Mixer Grinder with 6 Jars / Size : Lorem ipsum / Type : lorem ipsum' + SEND REQUEST / VIEW MORE. All placeholder.",
+  "product-mobile-03": "Next card — identical to the previous card. Confirms there is no real product data; cards are duplicated placeholders.",
+  "product-mobile-04": "FAQ start — 'Section 1' with 'Lorem ipsum dolor sit amet…' body. Same as desktop.",
+  "product-mobile-05": "FAQ continues — Section 2, 3, 4, 5, 6 all collapsed with '+' icons. Pure placeholder.",
+  "product-mobile-06": "End of page on mobile — footer."
+}

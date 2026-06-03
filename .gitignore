@@ -1,0 +1,9 @@
+node_modules/
+*.tar
+*.sql
+*.tar.gz
+*.zip
+*.b64
+root/
+rajeshwari-backup-2026-05-20/
+.claude/

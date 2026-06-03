@@ -1,0 +1,1517 @@
+/* =====================================================================
+   Rajeshwari Chauhan — Modern Minimal Redesign
+   Inject via: Elementor → Site Settings → Custom CSS
+   Author: Tech Infinity
+   ===================================================================== */
+
+/* ---------- 1. Design Tokens (root) ---------- */
+:root {
+    --rc-color-primary: #111111;
+    --rc-color-bg: #FAFAFA;
+    --rc-color-bg-alt: #F2EFEA;
+    --rc-color-accent: #D4A574;
+    --rc-color-accent-dark: #B8895A;
+    --rc-color-text: #1F1F1F;
+    --rc-color-text-muted: #6B6B6B;
+    --rc-color-border: #E5E1DA;
+
+    --rc-font-heading: "Fraunces", "Playfair Display", Georgia, serif;
+    --rc-font-body: "Inter", "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    --rc-radius: 4px;
+    --rc-ease: cubic-bezier(0.25, 1, 0.5, 1);
+    --rc-transition: 0.4s var(--rc-ease);
+
+    --rc-container: 1200px;
+    --rc-section-pad-desktop: 100px;
+    --rc-section-pad-mobile: 60px;
+
+    /* Elementor Global Color overrides (e-global vars) */
+    --e-global-color-primary: #111111 !important;
+    --e-global-color-secondary: #FAFAFA !important;
+    --e-global-color-text: #1F1F1F !important;
+    --e-global-color-accent: #D4A574 !important;
+    --e-global-color-light: #FAFAFA !important;
+    --e-global-color-209a042: #E5E1DA !important;
+    --e-global-color-8bf2c77: #B8895A !important;
+    --e-global-color-fb03aea: #FAFAFA !important;
+
+    /* Elementor Global Typography overrides */
+    --e-global-typography-primary-font-family: "Fraunces" !important;
+    --e-global-typography-primary-font-weight: 500 !important;
+    --e-global-typography-secondary-font-family: "Fraunces" !important;
+    --e-global-typography-secondary-font-weight: 500 !important;
+    --e-global-typography-text-font-family: "Inter" !important;
+    --e-global-typography-text-font-weight: 400 !important;
+    --e-global-typography-accent-font-family: "Inter" !important;
+    --e-global-typography-accent-font-weight: 500 !important;
+}
+
+/* Force Elementor body styling to use new palette */
+body.elementor-page,
+body[class*="elementor-kit-"],
+body {
+    background-color: #FAFAFA !important;
+    color: #1F1F1F !important;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+
+/* Override theme dark-purple defaults from MaxReach */
+body, .site, .keystone-content, .site-content,
+main, #main, #content, .site-main,
+.elementor, .elementor-inner, .elementor-section-wrap {
+    background: #FAFAFA !important;
+    background-color: #FAFAFA !important;
+    background-image: none !important;
+}
+
+/* Nuke dark backgrounds from all Elementor sections/containers — high specificity */
+html body .elementor-section,
+html body .elementor-section.elementor-section-boxed,
+html body .elementor-section .elementor-container,
+html body .elementor-section-stretched,
+html body .elementor-column,
+html body .e-con,
+html body .e-con-inner,
+html body .elementor-widget-wrap,
+html body section.elementor-section,
+html body .elementor-element {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* Override theme inline dark hero backgrounds */
+html body .elementor-section[data-settings*="background"],
+html body .elementor-element[data-settings*="background"] {
+    background-image: none !important;
+    background-color: transparent !important;
+}
+
+/* Force ALL section backgrounds light (override theme's saved dark gradients) */
+html body section.elementor-section,
+html body section.elementor-section > .elementor-background-overlay,
+html body .elementor-section .elementor-background-overlay,
+html body .elementor-element .elementor-background-overlay {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    opacity: 0 !important;
+}
+
+/* Match Elementor's per-page selectors specificity */
+.elementor-1038 .elementor-element,
+.elementor-70 .elementor-element,
+.elementor-3347 .elementor-element,
+.elementor-69 .elementor-element,
+[class*="elementor-page-"] .elementor-element,
+[data-elementor-type] .elementor-element {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* Body-level extreme override */
+html, html body, html body.elementor-page {
+    background: #FAFAFA !important;
+    background-color: #FAFAFA !important;
+    background-image: none !important;
+}
+
+/* Page wrapper */
+.elementor-page > .elementor,
+.elementor-1038, .elementor-70, .elementor-3347, .elementor-69 {
+    background: #FAFAFA !important;
+}
+
+/* Text inside dark sections — flip to dark on light */
+.elementor-widget-text-editor,
+.elementor-widget-text-editor p,
+.elementor-widget-text-editor div {
+    color: #1F1F1F !important;
+}
+.elementor-heading-title,
+.elementor-widget-heading .elementor-heading-title {
+    color: #111111 !important;
+}
+
+/* Headings inside Elementor widgets use Fraunces */
+.elementor-widget-heading h1,
+.elementor-widget-heading h2,
+.elementor-widget-heading h3,
+.elementor-widget-heading h4,
+.elementor-widget-heading h5,
+.elementor-widget-heading h6,
+.elementor-widget-heading .elementor-heading-title,
+h1, h2, h3, h4 {
+    font-family: "Fraunces", Georgia, serif !important;
+    color: #111111 !important;
+    letter-spacing: -0.02em !important;
+}
+
+/* Override Elementor button gradients (theme used hot pink gradient) — nuclear override */
+.elementor-button-wrapper .elementor-button,
+.elementor-widget-button .elementor-button,
+a.elementor-button,
+.elementor-button-link,
+button.elementor-button {
+    background: #111111 !important;
+    background-color: #111111 !important;
+    background-image: none !important;
+    background-blend-mode: normal !important;
+    color: #FAFAFA !important;
+    border: 1px solid #111111 !important;
+    border-radius: 4px !important;
+    font-family: "Inter", sans-serif !important;
+    font-weight: 500 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    padding: 16px 32px !important;
+    transition: all 0.4s cubic-bezier(0.25,1,0.5,1) !important;
+    box-shadow: none !important;
+}
+.elementor-button-wrapper .elementor-button:hover,
+.elementor-widget-button .elementor-button:hover,
+a.elementor-button:hover {
+    background: transparent !important;
+    background-image: none !important;
+    color: #111111 !important;
+    transform: translateY(-2px);
+}
+/* Hide gradient pseudo-elements often used by themes */
+.elementor-button-content-wrapper {
+    background: transparent !important;
+}
+.elementor-button .elementor-button-icon,
+.elementor-button i {
+    color: inherit !important;
+}
+
+/* Header logo SVG color polish */
+.elementor-location-header img,
+header img.site-logo,
+.site-logo img,
+.maxreach-logo img {
+    filter: brightness(0) !important; /* convert pink/purple logo to black */
+}
+
+/* Tawk.to / Chaty floating chat — restyle */
+.chaty-widget-is, [class*="chaty-"], #tawkchat-container {
+    filter: grayscale(0.7);
+}
+
+/* ===== POST-VISUAL-CHECK FIXES ===== */
+
+/* Force all text on light bg readable */
+html body .elementor-widget-heading .elementor-heading-title,
+html body .elementor-widget-text-editor,
+html body .elementor-widget-text-editor p,
+html body .elementor-widget-text-editor *,
+html body .elementor-element p,
+html body .elementor-element span,
+html body .elementor-element div:not([class*="background"]),
+html body h1, html body h2, html body h3, html body h4, html body h5, html body h6 {
+    color: #1F1F1F !important;
+}
+html body .elementor-widget-heading .elementor-heading-title,
+html body h1, html body h2, html body h3 { color: #111111 !important; }
+
+/* Header nav links — dark on light */
+html body header .elementor-nav-menu a,
+html body header .elementor-nav-menu a span,
+html body header li > a,
+html body header .menu-item > a {
+    color: #111111 !important;
+    opacity: 1 !important;
+}
+
+/* Brand/client logo strip — invert white logos to dark */
+html body .elementor-widget-image img[src*="logo"],
+html body .elementor-image img,
+html body .elementor-widget-image-box img,
+html body .elementor-widget-image img {
+    /* Default: keep as-is for content images */
+}
+/* Only invert images that appear inside logo carousels/strips (heuristic by class/parent) */
+html body .elementor-widget-image-carousel img,
+html body .swiper img,
+html body [class*="logo-carousel"] img,
+html body [class*="logo-strip"] img,
+html body [class*="brand-logos"] img,
+html body .elementor-image-carousel-wrapper img {
+    filter: invert(1) grayscale(1) brightness(0.4) !important;
+    opacity: 0.55 !important;
+    transition: all 0.4s ease;
+}
+html body .elementor-widget-image-carousel img:hover,
+html body .elementor-image-carousel-wrapper img:hover {
+    filter: invert(1) grayscale(0) brightness(0.5) !important;
+    opacity: 1 !important;
+}
+
+/* Specifically — Elementor "client logos" sections often use image-box widget */
+html body .elementor-widget-image-box .elementor-image-box-img img {
+    filter: brightness(0) invert(0) !important;
+    opacity: 0.7 !important;
+}
+html body .elementor-widget-image-box:hover .elementor-image-box-img img {
+    opacity: 1 !important;
+}
+
+/* Buttons — NUCLEAR override (target every possible Elementor button selector) */
+html body .elementor-button,
+html body a.elementor-button-link,
+html body .elementor-button-wrapper a,
+html body .elementor-widget-button a,
+html body [class*="elementor-button"] {
+    background: #111111 !important;
+    background-image: none !important;
+    background-color: #111111 !important;
+    color: #FAFAFA !important;
+    border-radius: 4px !important;
+    border: 1px solid #111111 !important;
+    box-shadow: none !important;
+    font-family: "Inter", sans-serif !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    padding: 16px 32px !important;
+}
+html body .elementor-button:hover,
+html body a.elementor-button-link:hover,
+html body .elementor-widget-button a:hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #111111 !important;
+}
+html body .elementor-button .elementor-button-text,
+html body .elementor-button span {
+    color: inherit !important;
+}
+
+/* Hero section — give it some breathing room and visible content */
+html body .elementor-1038 > .elementor-inner > .elementor-section:first-child,
+html body .elementor-1038 .elementor-section:first-child {
+    min-height: 60vh !important;
+    padding: 100px 0 80px !important;
+    display: flex;
+    align-items: center;
+}
+
+/* Ensure hero headings are large + dark */
+html body .elementor-section:first-child .elementor-heading-title {
+    color: #111111 !important;
+    font-size: clamp(36px, 5vw, 64px) !important;
+    line-height: 1.1 !important;
+}
+html body .elementor-section:first-child p,
+html body .elementor-section:first-child .elementor-widget-text-editor {
+    color: #4A4A4A !important;
+    font-size: 18px !important;
+}
+
+/* Borderless / minimal images and icon boxes */
+html body .elementor-widget-image img,
+html body .elementor-image img {
+    border-radius: 4px;
+}
+
+/* Icon colors — replace pink icons with accent */
+html body .elementor-icon i,
+html body .elementor-icon svg,
+html body .elementor-widget-icon-box .elementor-icon {
+    color: #B8895A !important;
+}
+html body .elementor-icon-box-icon svg path,
+html body .elementor-icon svg path {
+    fill: currentColor !important;
+}
+
+/* Service icon boxes — minimal card style */
+html body .elementor-widget-icon-box .elementor-icon-box-wrapper {
+    text-align: left;
+    padding: 16px 0;
+}
+html body .elementor-widget-icon-box .elementor-icon-box-title {
+    margin-top: 16px;
+    margin-bottom: 8px;
+}
+html body .elementor-widget-icon-box .elementor-icon-box-description {
+    color: #6B6B6B !important;
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+}
+
+/* Footer — keep dark for contrast */
+html body footer,
+html body .elementor-location-footer,
+html body footer.elementor-location-footer,
+html body footer .elementor-section,
+html body footer .elementor-element {
+    background: #111111 !important;
+    background-color: #111111 !important;
+    color: rgba(250,250,250,0.7) !important;
+}
+html body footer .elementor-heading-title,
+html body footer h1, html body footer h2, html body footer h3, html body footer h4, html body footer h5 {
+    color: #FAFAFA !important;
+}
+html body footer p, html body footer span, html body footer .elementor-widget-text-editor {
+    color: rgba(250,250,250,0.7) !important;
+}
+html body footer a {
+    color: rgba(250,250,250,0.85) !important;
+}
+html body footer a:hover {
+    color: #D4A574 !important;
+}
+
+/* Subtle dividers between sections */
+html body main > .elementor > .elementor-section,
+html body [data-elementor-type="wp-page"] > .elementor-section + .elementor-section {
+    border-top: 1px solid #F2EFEA;
+}
+
+/* Pretty page hero spacing for inner pages (About, Services, Contact) */
+html body.page-id-70 .elementor-section:first-of-type,
+html body.page-id-3347 .elementor-section:first-of-type,
+html body.page-id-69 .elementor-section:first-of-type {
+    padding-top: 140px !important;
+    padding-bottom: 64px !important;
+    border-bottom: 1px solid #E5E1DA;
+}
+
+/* Eyebrow pill styling */
+html body .elementor-widget-button.eyebrow .elementor-button,
+html body .elementor-button.elementor-size-xs {
+    background: transparent !important;
+    border: 1px solid #D4A574 !important;
+    color: #B8895A !important;
+    font-size: 11px !important;
+    padding: 8px 18px !important;
+    letter-spacing: 0.2em !important;
+}
+
+/* ====== ElementsKit buttons (separate plugin from Elementor core) ====== */
+html body .elementskit-btn,
+html body a.elementskit-btn,
+html body .ekit-btn-wraper a {
+    background: #111111 !important;
+    background-image: none !important;
+    background-color: #111111 !important;
+    color: #FAFAFA !important;
+    border: 1px solid #111111 !important;
+    border-radius: 4px !important;
+    padding: 16px 32px !important;
+    font-family: "Inter", sans-serif !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    box-shadow: none !important;
+    transition: all 0.4s cubic-bezier(0.25,1,0.5,1) !important;
+}
+html body .elementskit-btn:hover,
+html body a.elementskit-btn:hover,
+html body .ekit-btn-wraper a:hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #111111 !important;
+    transform: translateY(-2px);
+}
+html body .elementskit-btn i,
+html body .elementskit-btn .fa,
+html body .elementskit-btn .fas,
+html body .elementskit-btn .fab {
+    color: inherit !important;
+    margin-right: 8px !important;
+    font-size: 14px !important;
+}
+
+/* ====== ElementsKit fancy heading (animated gradient text) ====== */
+html body .ekit-heading--title,
+html body .ekit-heading__title,
+html body .ekit-heading-typer .ekit-typer-wrapper,
+html body .typer-text-default,
+html body .typer-text,
+html body .typed-cursor {
+    background: none !important;
+    background-image: none !important;
+    -webkit-text-fill-color: #111111 !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    color: #111111 !important;
+    font-family: "Fraunces", Georgia, serif !important;
+}
+html body .ekit-heading__title strong,
+html body .ekit-heading__title em {
+    color: #B8895A !important;
+    -webkit-text-fill-color: #B8895A !important;
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* ====== ElementsKit nav menu ====== */
+html body .elementskit-navbar-nav > li > a,
+html body .elementskit-menu-container .elementskit-navbar-nav > li > a {
+    color: #111111 !important;
+    font-family: "Inter", sans-serif !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    letter-spacing: 0.06em !important;
+    text-transform: capitalize !important;
+    padding: 8px 18px !important;
+    transition: color 0.3s ease !important;
+}
+html body .elementskit-navbar-nav > li > a:hover,
+html body .elementskit-navbar-nav > li.current-menu-item > a {
+    color: #B8895A !important;
+}
+html body .elementskit-navbar-nav > li > a::after,
+html body .elementskit-navbar-nav > li > a::before {
+    background: #111111 !important;
+}
+
+/* ====== Animated typewriter heading colors ====== */
+html body .typed-words,
+html body [class*="typewriter"],
+html body .ekit-heading-typer span {
+    color: #B8895A !important;
+    -webkit-text-fill-color: #B8895A !important;
+    background: none !important;
+    background-image: none !important;
+    font-style: italic !important;
+}
+
+/* ====== Catch-all for any remaining gradient text ====== */
+html body [style*="gradient"][style*="text"],
+html body .gradient-text,
+html body .ks-gradient-text {
+    background: none !important;
+    -webkit-text-fill-color: #111111 !important;
+    color: #111111 !important;
+}
+
+/* ====== Keystone theme hero widget — make headings huge + visible ====== */
+html body .elementor-widget-ks_banner_default .elementor-heading-title,
+html body .elementor-widget-keystone-banner-default h1,
+html body [class*="ks_banner"] h1,
+html body .maxreach-hero-title {
+    font-size: clamp(48px, 6vw, 80px) !important;
+    line-height: 1.05 !important;
+    color: #111111 !important;
+    font-family: "Fraunces", Georgia, serif !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.02em !important;
+    margin-bottom: 24px !important;
+}
+
+/* ====== Floating decorative SVGs / lines from theme — hide ====== */
+html body .ks-bg-shape,
+html body .keystone-bg-shape,
+html body .ks-floating-shape,
+html body svg.ks-floating,
+html body [class*="ks-bg-decoration"] {
+    display: none !important;
+}
+
+/* ====== Sticky header polish ====== */
+html body header.elementor-location-header,
+html body header[data-elementor-type="header"] {
+    background: #FAFAFA !important;
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+}
+html body.scrolled header.elementor-location-header,
+html body header.elementor-location-header.elementor-sticky--effects {
+    border-bottom-color: #E5E1DA;
+}
+
+/* =====================================================================
+   UNIQUE SECTION STYLING — per-section editorial treatments
+   ===================================================================== */
+
+/* ====== Fix ekit-fancy-text (rotating-words widget) ====== */
+/* The widget rotates multiple words into one slot. Style the container clean. */
+html body .ekit-fancy-text,
+html body .ekit-fancy-text-wrapper,
+html body .ekit-fancy-text.letters {
+    color: #111111 !important;
+    -webkit-text-fill-color: #111111 !important;
+    background: none !important;
+    background-image: none !important;
+    font-family: "Fraunces", Georgia, serif !important;
+    font-weight: 500 !important;
+    line-height: 1.05 !important;
+    letter-spacing: -0.02em !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+/* Top-level static prefix text */
+html body .ekit-fancy-text > .ekit-fancy-prefix,
+html body .ekit-fancy-text-prefix {
+    color: #111111 !important;
+    -webkit-text-fill-color: #111111 !important;
+}
+/* The rotating words container — restrict to one visible */
+html body .ekit-fancy-text .ekit-fancy-text-strings,
+html body .ekit-fancy-text-list-items,
+html body .ekit-fancy-text-typing-text {
+    color: #B8895A !important;
+    -webkit-text-fill-color: #B8895A !important;
+    background: none !important;
+    background-image: none !important;
+    font-style: italic !important;
+    font-weight: 400 !important;
+}
+/* Hide additional rotating words EXCEPT the first / active one (prevents stack overlap) */
+html body .ekit-fancy-text-list-items > li,
+html body .ekit-fancy-text-strings > span {
+    color: #B8895A !important;
+    -webkit-text-fill-color: #B8895A !important;
+    background: none !important;
+    font-style: italic !important;
+}
+html body .ekit-fancy-text-list-items > li:not(.active):not(:first-child),
+html body .ekit-fancy-text-strings > span:not(.fancy-active):not(:first-child) {
+    display: none !important;
+}
+html body .ekit-fancy-text-list-items > li:first-child,
+html body .ekit-fancy-text-strings > span:first-child {
+    display: inline-block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+/* "letters" animation — make each letter visible (no entrance animation) */
+html body .ekit-fancy-text.letters > span,
+html body .ekit-fancy-text.letters .letter,
+html body .ekit-fancy-text-wrapper > span,
+html body .ekit-fancy-text .word {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    color: inherit !important;
+    -webkit-text-fill-color: inherit !important;
+}
+
+/* ====== Hero section — big editorial typography ====== */
+html body .elementor-1038 > .elementor-section-wrap > .elementor-section:first-child .elementor-heading-title,
+html body .elementor-1038 > .elementor > section:first-child .elementor-heading-title,
+html body .elementor-1038 > div > .e-con.e-parent:nth-child(1) .ekit-fancy-text,
+html body .elementor-1038 > div > .e-con.e-parent:nth-of-type(1) .elementor-heading-title:not(.elementor-size-default) {
+    font-size: clamp(48px, 7vw, 96px) !important;
+    line-height: 0.98 !important;
+    letter-spacing: -0.035em !important;
+}
+
+/* Hero eyebrow chip */
+html body .elementor-1038 .e-con.e-parent:first-of-type h2.elementor-heading-title.elementor-size-default {
+    display: inline-block !important;
+    font-size: 11px !important;
+    font-family: "Inter", sans-serif !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.25em !important;
+    text-transform: uppercase !important;
+    color: #B8895A !important;
+    padding: 8px 16px !important;
+    border: 1px solid #D4A574 !important;
+    border-radius: 100px !important;
+    margin-bottom: 24px !important;
+}
+
+/* ====== Brand-logo marquee strip (unique infinite scroll feel) ====== */
+html body .elementor-widget-image-carousel .swiper-slide,
+html body .elementor-image-carousel-wrapper .swiper-slide {
+    border: 0 !important;
+    background: transparent !important;
+    padding: 16px 32px !important;
+}
+html body .elementor-widget-image-carousel .elementor-image-carousel-caption,
+html body .elementor-widget-image-carousel .swiper-pagination,
+html body .elementor-widget-image-carousel .swiper-button-next,
+html body .elementor-widget-image-carousel .swiper-button-prev {
+    display: none !important;
+}
+
+/* ====== Stats — vertical line dividers, ultra-large numerals ====== */
+html body .elementor-counter-number,
+html body .elementor-counter-number-wrapper,
+html body .elementor-widget-counter .elementor-counter {
+    font-family: "Fraunces", Georgia, serif !important;
+    font-size: clamp(48px, 6vw, 88px) !important;
+    font-weight: 400 !important;
+    color: #111111 !important;
+    line-height: 0.95 !important;
+    letter-spacing: -0.02em !important;
+}
+html body .elementor-widget-counter {
+    position: relative;
+    padding-left: 32px !important;
+}
+html body .elementor-widget-counter::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: #D4A574;
+}
+html body .elementor-counter-title {
+    font-family: "Inter", sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.18em !important;
+    text-transform: uppercase !important;
+    color: #6B6B6B !important;
+    margin-top: 12px !important;
+}
+
+/* ====== Icon-box service cards — numbered editorial style ====== */
+html body .elementor-widget-icon-box {
+    position: relative;
+    padding-top: 32px !important;
+    border-top: 1px solid #E5E1DA !important;
+    margin-top: 32px !important;
+}
+html body .elementor-widget-icon-box .elementor-icon-box-icon {
+    margin-bottom: 24px !important;
+}
+html body .elementor-widget-icon-box .elementor-icon {
+    background: transparent !important;
+    border: 1px solid #D4A574 !important;
+    border-radius: 50% !important;
+    width: 56px !important;
+    height: 56px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #B8895A !important;
+    font-size: 22px !important;
+    transition: all 0.4s cubic-bezier(0.25,1,0.5,1);
+}
+html body .elementor-widget-icon-box:hover .elementor-icon {
+    background: #B8895A !important;
+    color: #FAFAFA !important;
+    border-color: #B8895A !important;
+    transform: translateY(-4px);
+}
+html body .elementor-widget-icon-box .elementor-icon-box-title,
+html body .elementor-widget-icon-box .elementor-icon-box-title a {
+    font-family: "Fraunces", Georgia, serif !important;
+    font-size: clamp(22px, 2.5vw, 28px) !important;
+    font-weight: 500 !important;
+    line-height: 1.2 !important;
+    color: #111111 !important;
+    margin-bottom: 12px !important;
+}
+
+/* ====== Quote/Testimonial section — editorial centered ====== */
+html body .elementor-widget-testimonial,
+html body .elementor-testimonial {
+    text-align: center !important;
+    padding: 80px 40px !important;
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+}
+html body .elementor-testimonial::before {
+    content: """;
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    font-family: "Fraunces", serif;
+    font-size: 120px;
+    line-height: 1;
+    color: #D4A574;
+    opacity: 0.6;
+}
+html body .elementor-testimonial-content,
+html body .elementor-testimonial-text {
+    font-family: "Fraunces", Georgia, serif !important;
+    font-size: clamp(22px, 3vw, 32px) !important;
+    font-weight: 400 !important;
+    font-style: italic !important;
+    line-height: 1.4 !important;
+    color: #111111 !important;
+    margin-bottom: 32px !important;
+}
+html body .elementor-testimonial-name {
+    font-family: "Inter", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.15em !important;
+    text-transform: uppercase !important;
+    color: #6B6B6B !important;
+}
+
+/* ====== Section dividers — diagonal accent line ====== */
+html body .elementor-1038 .e-con.e-parent + .e-con.e-parent::before {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 1px;
+    background: #D4A574;
+    margin: 0 auto 64px;
+}
+
+/* ====== Portrait image — refined silver-tone treatment ====== */
+html body .elementor-widget-image img {
+    transition: filter 0.6s ease, transform 0.6s ease;
+}
+html body .elementor-widget-image:hover img {
+    filter: grayscale(0) !important;
+}
+html body main .elementor-widget-image img[src*="portrait"],
+html body main .elementor-widget-image img[src*="rajeshwari"],
+html body main .elementor-widget-image img[src*="profile"] {
+    border-radius: 4px;
+    filter: grayscale(0.3) contrast(1.05);
+}
+
+/* ====== Section title eyebrows — small caps with line ====== */
+html body section .elementor-heading-title.elementor-size-default {
+    font-family: "Inter", sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.25em !important;
+    text-transform: uppercase !important;
+    color: #B8895A !important;
+    position: relative;
+    padding-left: 32px;
+}
+html body section .elementor-heading-title.elementor-size-default::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 20px;
+    height: 1px;
+    background: #D4A574;
+}
+
+/* ====== CTA section — dark contrast band (unique stand-out) ====== */
+html body .elementor-widget-call-to-action,
+html body .elementor-cta,
+html body [class*="cta-section"],
+html body .elementor-section.cta-band {
+    background: #111111 !important;
+    color: #FAFAFA !important;
+    padding: 100px 40px !important;
+    border-radius: 4px;
+    text-align: center;
+}
+html body .elementor-cta h1,
+html body .elementor-cta h2,
+html body .elementor-cta h3 {
+    color: #FAFAFA !important;
+}
+
+/* ====== Section spacing harmonized ====== */
+html body .elementor-1038 .e-con.e-parent,
+html body .elementor-70 .e-con.e-parent,
+html body .elementor-3347 .e-con.e-parent,
+html body .elementor-69 .e-con.e-parent {
+    padding-top: 80px !important;
+    padding-bottom: 80px !important;
+}
+@media (max-width: 768px) {
+    html body .e-con.e-parent {
+        padding-top: 48px !important;
+        padding-bottom: 48px !important;
+    }
+}
+
+/* ====== Image hover lift ====== */
+html body .elementor-widget-image,
+html body .elementor-widget-image-box {
+    transition: transform 0.5s ease;
+}
+html body .elementor-widget-image:hover,
+html body .elementor-widget-image-box:hover {
+    transform: translateY(-4px);
+}
+
+/* ====== Force smooth-revealed Elementor animations ====== */
+html body .elementor-invisible,
+html body [data-settings*="_animation"] {
+    visibility: visible !important;
+    opacity: 1 !important;
+    animation: none !important;
+}
+
+/* ====== ElementsKit progress/skill bars ====== */
+html body .elementskit-progress-bar,
+html body .elementskit-skill-bar {
+    background: #E5E1DA !important;
+}
+html body .elementskit-progress-bar .elementskit-progress-bar-bar,
+html body .elementskit-skill-bar .elementskit-progress-bar-bar {
+    background: #111111 !important;
+}
+
+/* ====== Decorative italic accent on selected words (auto-apply via :nth) ====== */
+html body .ekit-fancy-text-list-items > li:nth-of-type(2n),
+html body .ekit-fancy-text-strings > span:nth-of-type(2n) {
+    color: #B8895A !important;
+    font-style: italic !important;
+    font-weight: 400 !important;
+}
+
+/* ====== Cursor on interactive elements ====== */
+html body a, html body button, html body .elementor-button, html body .elementskit-btn {
+    cursor: pointer;
+}
+
+/* ====== Selection styling ====== */
+html ::selection { background: #111111; color: #FAFAFA; }
+html ::-moz-selection { background: #111111; color: #FAFAFA; }
+
+/* Form fields — modern underline style */
+.elementor-field-textual,
+.wpcf7-form-control:not(.wpcf7-submit) {
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid #E5E1DA !important;
+    border-radius: 0 !important;
+    padding: 18px 0 !important;
+    color: #111111 !important;
+    font-family: "Inter", sans-serif !important;
+}
+.elementor-field-textual:focus,
+.wpcf7-form-control:not(.wpcf7-submit):focus {
+    border-bottom-color: #111111 !important;
+    box-shadow: none !important;
+}
+
+/* ---------- 2. Base reset & typography ---------- */
+body,
+.elementor-page {
+    background: var(--rc-color-bg);
+    color: var(--rc-color-text);
+    font-family: var(--rc-font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6,
+.elementor-heading-title {
+    font-family: var(--rc-font-heading);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--rc-color-primary);
+}
+
+h1, .elementor-heading-title.elementor-size-xxl { font-size: clamp(36px, 5vw, 64px); }
+h2, .elementor-heading-title.elementor-size-xl  { font-size: clamp(28px, 3.5vw, 44px); }
+h3, .elementor-heading-title.elementor-size-large { font-size: clamp(22px, 2.5vw, 32px); }
+h4 { font-size: 22px; }
+
+p { color: var(--rc-color-text); margin-bottom: 1.2em; }
+.rc-muted, .elementor-widget-text-editor p { color: var(--rc-color-text-muted); }
+
+a { color: var(--rc-color-primary); text-decoration: none; transition: color var(--rc-transition); }
+a:hover { color: var(--rc-color-accent-dark); }
+
+/* ---------- 3. Buttons (modern minimal) ---------- */
+.elementor-button,
+.rc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    font-family: var(--rc-font-body);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--rc-color-primary);
+    background: var(--rc-color-primary);
+    color: var(--rc-color-bg);
+    border-radius: var(--rc-radius);
+    transition: all var(--rc-transition);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+.elementor-button:hover,
+.rc-btn:hover {
+    background: transparent;
+    color: var(--rc-color-primary);
+    transform: translateY(-2px);
+}
+
+.elementor-button.rc-btn-outline,
+.rc-btn-outline {
+    background: transparent;
+    color: var(--rc-color-primary);
+}
+.elementor-button.rc-btn-outline:hover,
+.rc-btn-outline:hover {
+    background: var(--rc-color-primary);
+    color: var(--rc-color-bg);
+}
+
+.elementor-button.rc-btn-link,
+.rc-btn-link {
+    border: 0;
+    background: transparent;
+    color: var(--rc-color-primary);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rc-color-primary);
+    border-radius: 0;
+}
+.rc-btn-link:hover { color: var(--rc-color-accent-dark); border-color: var(--rc-color-accent-dark); }
+
+/* ---------- 4. Section spacing ---------- */
+.rc-section {
+    padding-top: var(--rc-section-pad-desktop);
+    padding-bottom: var(--rc-section-pad-desktop);
+}
+@media (max-width: 768px) {
+    .rc-section { padding-top: var(--rc-section-pad-mobile); padding-bottom: var(--rc-section-pad-mobile); }
+}
+
+.elementor-section .elementor-container {
+    max-width: var(--rc-container);
+}
+
+/* ---------- 5. Header (sticky, minimal) ---------- */
+.rc-header,
+header.elementor-location-header {
+    background: var(--rc-color-bg) !important;
+    padding: 18px 0;
+    border-bottom: 1px solid transparent;
+    transition: all var(--rc-transition);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+.rc-header.scrolled,
+header.elementor-location-header.elementor-sticky--effects {
+    border-bottom-color: var(--rc-color-border);
+    background: rgba(250, 250, 250, 0.96) !important;
+    backdrop-filter: saturate(180%) blur(12px);
+}
+
+.rc-header .elementor-nav-menu a,
+header .elementor-nav-menu a {
+    font-family: var(--rc-font-body);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--rc-color-primary);
+    padding: 8px 0 !important;
+    margin: 0 18px;
+    position: relative;
+}
+.rc-header .elementor-nav-menu a::after,
+header .elementor-nav-menu a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 0; height: 1px;
+    background: var(--rc-color-primary);
+    transition: width var(--rc-transition);
+}
+.rc-header .elementor-nav-menu a:hover::after,
+.rc-header .elementor-nav-menu .current-menu-item a::after,
+header .elementor-nav-menu a:hover::after,
+header .elementor-nav-menu .current-menu-item a::after { width: 100%; }
+
+/* Logo */
+.rc-logo, .site-logo img { max-height: 36px; width: auto; }
+
+/* ---------- 6. Hero (editorial) ---------- */
+.rc-hero {
+    padding: 120px 0 80px;
+    background: var(--rc-color-bg);
+}
+.rc-hero__eyebrow {
+    font-family: var(--rc-font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rc-color-accent-dark);
+    margin-bottom: 24px;
+}
+.rc-hero__title {
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1.05;
+    margin-bottom: 32px;
+    max-width: 900px;
+}
+.rc-hero__title em {
+    font-style: italic;
+    color: var(--rc-color-accent-dark);
+    font-weight: 400;
+}
+.rc-hero__subtitle {
+    font-size: 20px;
+    color: var(--rc-color-text-muted);
+    max-width: 600px;
+    line-height: 1.6;
+    margin-bottom: 48px;
+}
+.rc-hero__cta { display: flex; gap: 16px; flex-wrap: wrap; }
+.rc-hero__portrait {
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    filter: grayscale(0.1) contrast(1.05);
+    width: 100%;
+}
+
+/* ---------- 7. Section header pattern ---------- */
+.rc-section-header { margin-bottom: 64px; }
+.rc-section-header__eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rc-color-accent-dark);
+    margin-bottom: 16px;
+}
+.rc-section-header__title {
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.1;
+    max-width: 700px;
+}
+.rc-section-header__intro {
+    margin-top: 20px;
+    font-size: 18px;
+    color: var(--rc-color-text-muted);
+    max-width: 600px;
+    line-height: 1.7;
+}
+
+/* ---------- 8. Services grid (3-col) ---------- */
+.rc-services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+@media (max-width: 900px) { .rc-services-grid { grid-template-columns: 1fr; gap: 20px; } }
+
+.rc-service-card {
+    background: var(--rc-color-bg);
+    border: 1px solid var(--rc-color-border);
+    padding: 40px 32px;
+    border-radius: var(--rc-radius);
+    transition: all var(--rc-transition);
+    display: flex;
+    flex-direction: column;
+    min-height: 280px;
+    text-decoration: none;
+    color: inherit;
+}
+.rc-service-card:hover {
+    border-color: var(--rc-color-primary);
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px -24px rgba(17,17,17,0.12);
+}
+.rc-service-card__number {
+    font-family: var(--rc-font-heading);
+    font-size: 14px;
+    font-style: italic;
+    color: var(--rc-color-accent-dark);
+    margin-bottom: 24px;
+}
+.rc-service-card__title {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+.rc-service-card__desc {
+    font-size: 15px;
+    color: var(--rc-color-text-muted);
+    margin-bottom: auto;
+    line-height: 1.6;
+}
+.rc-service-card__cta {
+    margin-top: 32px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rc-color-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap var(--rc-transition);
+}
+.rc-service-card:hover .rc-service-card__cta { gap: 14px; }
+
+/* ---------- 9. Work / Case study grid ---------- */
+.rc-work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px 32px;
+}
+@media (max-width: 900px) { .rc-work-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .rc-work-grid { grid-template-columns: 1fr; } }
+
+.rc-work-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+.rc-work-card__image {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    border-radius: var(--rc-radius);
+    background: var(--rc-color-bg-alt);
+    position: relative;
+}
+.rc-work-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--rc-ease);
+    filter: grayscale(0.2);
+}
+.rc-work-card:hover .rc-work-card__image img {
+    transform: scale(1.06);
+    filter: grayscale(0);
+}
+.rc-work-card__meta {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rc-color-text-muted);
+}
+.rc-work-card__title {
+    margin-top: 8px;
+    font-size: 22px;
+    font-family: var(--rc-font-heading);
+    color: var(--rc-color-primary);
+}
+
+/* ---------- 10. Logo strip (greyscale) ---------- */
+.rc-logo-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 32px;
+    align-items: center;
+    padding: 40px 0;
+    border-top: 1px solid var(--rc-color-border);
+    border-bottom: 1px solid var(--rc-color-border);
+}
+@media (max-width: 800px) { .rc-logo-strip { grid-template-columns: repeat(3, 1fr); } }
+.rc-logo-strip img {
+    width: 100%;
+    max-height: 48px;
+    object-fit: contain;
+    filter: grayscale(1) opacity(0.55);
+    transition: filter var(--rc-transition);
+}
+.rc-logo-strip img:hover { filter: grayscale(0) opacity(1); }
+
+/* ---------- 11. Testimonial / quote ---------- */
+.rc-quote {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 80px 0;
+}
+.rc-quote__mark {
+    font-family: var(--rc-font-heading);
+    font-size: 72px;
+    color: var(--rc-color-accent);
+    line-height: 1;
+    margin-bottom: 24px;
+}
+.rc-quote__text {
+    font-family: var(--rc-font-heading);
+    font-size: clamp(22px, 3vw, 32px);
+    line-height: 1.4;
+    font-weight: 400;
+    color: var(--rc-color-primary);
+    font-style: italic;
+}
+.rc-quote__author {
+    margin-top: 32px;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rc-color-text-muted);
+}
+
+/* ---------- 12. CTA banner ---------- */
+.rc-cta-banner {
+    background: var(--rc-color-primary);
+    color: var(--rc-color-bg);
+    padding: 100px 40px;
+    border-radius: var(--rc-radius);
+    text-align: center;
+}
+.rc-cta-banner h2 {
+    color: var(--rc-color-bg);
+    font-size: clamp(32px, 4vw, 56px);
+    margin-bottom: 24px;
+    line-height: 1.1;
+}
+.rc-cta-banner p {
+    color: rgba(250,250,250,0.7);
+    font-size: 18px;
+    max-width: 500px;
+    margin: 0 auto 40px;
+}
+.rc-cta-banner .elementor-button,
+.rc-cta-banner .rc-btn {
+    background: var(--rc-color-bg);
+    color: var(--rc-color-primary);
+    border-color: var(--rc-color-bg);
+}
+.rc-cta-banner .rc-btn:hover {
+    background: var(--rc-color-accent);
+    border-color: var(--rc-color-accent);
+    color: var(--rc-color-primary);
+}
+
+/* ---------- 13. About page editorial ---------- */
+.rc-about-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+@media (max-width: 900px) { .rc-about-intro { grid-template-columns: 1fr; gap: 40px; } }
+.rc-about-intro__portrait { aspect-ratio: 4/5; object-fit: cover; width: 100%; border-radius: var(--rc-radius); }
+.rc-about-intro__body p { font-size: 18px; line-height: 1.75; }
+
+.rc-timeline { border-left: 1px solid var(--rc-color-border); padding-left: 32px; }
+.rc-timeline__item { padding-bottom: 40px; position: relative; }
+.rc-timeline__item::before {
+    content: "";
+    position: absolute;
+    left: -38px; top: 8px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--rc-color-accent);
+}
+.rc-timeline__year {
+    font-family: var(--rc-font-heading);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--rc-color-accent-dark);
+    margin-bottom: 4px;
+}
+.rc-timeline__title { font-size: 20px; margin-bottom: 4px; }
+.rc-timeline__desc { color: var(--rc-color-text-muted); font-size: 15px; }
+
+/* ---------- 14. Services page (alternating rows) ---------- */
+.rc-service-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    padding: 80px 0;
+    border-bottom: 1px solid var(--rc-color-border);
+}
+.rc-service-row:last-child { border-bottom: 0; }
+.rc-service-row.reverse > :first-child { order: 2; }
+@media (max-width: 900px) {
+    .rc-service-row,
+    .rc-service-row.reverse { grid-template-columns: 1fr; gap: 32px; padding: 48px 0; }
+    .rc-service-row.reverse > :first-child { order: 0; }
+}
+.rc-service-row__image { aspect-ratio: 4/3; object-fit: cover; width: 100%; border-radius: var(--rc-radius); }
+.rc-service-row__title { font-size: clamp(28px, 3.5vw, 44px); margin-bottom: 20px; }
+.rc-service-row__desc { font-size: 17px; color: var(--rc-color-text-muted); margin-bottom: 32px; line-height: 1.7; }
+
+/* ---------- 15. Contact page ---------- */
+.rc-contact-wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 80px 24px;
+}
+.rc-contact-wrap .wpcf7 input[type="text"],
+.rc-contact-wrap .wpcf7 input[type="email"],
+.rc-contact-wrap .wpcf7 textarea {
+    width: 100%;
+    padding: 18px 0;
+    border: 0;
+    border-bottom: 1px solid var(--rc-color-border);
+    background: transparent;
+    font-family: var(--rc-font-body);
+    font-size: 16px;
+    color: var(--rc-color-primary);
+    margin-bottom: 24px;
+    outline: 0;
+    transition: border-color var(--rc-transition);
+}
+.rc-contact-wrap .wpcf7 input:focus,
+.rc-contact-wrap .wpcf7 textarea:focus { border-bottom-color: var(--rc-color-primary); }
+.rc-contact-wrap .wpcf7 input[type="submit"],
+.rc-contact-wrap .wpcf7 .wpcf7-submit {
+    background: var(--rc-color-primary);
+    color: var(--rc-color-bg);
+    padding: 16px 48px;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid var(--rc-color-primary);
+    border-radius: var(--rc-radius);
+    cursor: pointer;
+    width: auto;
+    margin-top: 16px;
+    transition: all var(--rc-transition);
+}
+.rc-contact-wrap .wpcf7 input[type="submit"]:hover {
+    background: transparent;
+    color: var(--rc-color-primary);
+}
+
+.rc-contact-meta {
+    margin-top: 64px;
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    color: var(--rc-color-text-muted);
+}
+.rc-contact-meta a { color: var(--rc-color-primary); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+
+/* ---------- 16. Case study single ---------- */
+.rc-case-hero {
+    padding: 120px 0 80px;
+    text-align: center;
+}
+.rc-case-hero__client {
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rc-color-accent-dark);
+    margin-bottom: 16px;
+}
+.rc-case-hero__title {
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.1;
+    max-width: 800px;
+    margin: 0 auto 32px;
+}
+.rc-case-hero__meta {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    font-size: 13px;
+    color: var(--rc-color-text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    flex-wrap: wrap;
+}
+
+.rc-case-results {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    padding: 64px 0;
+    border-top: 1px solid var(--rc-color-border);
+    border-bottom: 1px solid var(--rc-color-border);
+}
+@media (max-width: 700px) { .rc-case-results { grid-template-columns: 1fr; gap: 24px; } }
+.rc-result__stat {
+    font-family: var(--rc-font-heading);
+    font-size: clamp(40px, 5vw, 64px);
+    color: var(--rc-color-primary);
+    line-height: 1;
+    margin-bottom: 8px;
+}
+.rc-result__label {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rc-color-text-muted);
+}
+
+/* ---------- 17. Footer (dark minimal) ---------- */
+footer.elementor-location-footer,
+.rc-footer {
+    background: var(--rc-color-primary);
+    color: rgba(250,250,250,0.7);
+    padding: 80px 0 32px;
+}
+.rc-footer h4, .rc-footer h5,
+footer.elementor-location-footer h4,
+footer.elementor-location-footer h5 {
+    color: var(--rc-color-bg);
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-family: var(--rc-font-body);
+    font-weight: 500;
+}
+.rc-footer a, footer.elementor-location-footer a { color: rgba(250,250,250,0.7); }
+.rc-footer a:hover, footer.elementor-location-footer a:hover { color: var(--rc-color-accent); }
+
+.rc-footer__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 64px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(250,250,250,0.1);
+}
+@media (max-width: 800px) { .rc-footer__grid { grid-template-columns: 1fr; gap: 40px; } }
+
+.rc-footer__bottom {
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: rgba(250,250,250,0.4);
+    letter-spacing: 0.08em;
+}
+
+/* ---------- 18. Page hero for inner pages ---------- */
+.rc-page-hero {
+    padding: 140px 0 64px;
+    text-align: left;
+    border-bottom: 1px solid var(--rc-color-border);
+    margin-bottom: 0;
+}
+.rc-page-hero__eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rc-color-accent-dark);
+    margin-bottom: 16px;
+}
+.rc-page-hero__title { font-size: clamp(40px, 5vw, 72px); line-height: 1.1; max-width: 900px; }
+
+/* ---------- 19. Utility ---------- */
+.rc-divider { border-top: 1px solid var(--rc-color-border); margin: 40px 0; }
+.rc-text-center { text-align: center; }
+.rc-text-muted { color: var(--rc-color-text-muted); }
+.rc-mt-0 { margin-top: 0 !important; }
+.rc-mb-0 { margin-bottom: 0 !important; }
+
+/* ---------- 20. Smooth scroll + selection ---------- */
+html { scroll-behavior: smooth; }
+::selection { background: var(--rc-color-primary); color: var(--rc-color-bg); }
+
+/* ---------- 21. Hide default MaxReach clutter (optional override) ---------- */
+.maxreach-preloader { display: none !important; }
+.elementor-widget-keystone-banner-default,
+.maxreach-banner-default { padding: 0 !important; }
+
+/* ---------- 22. Mobile menu polish ---------- */
+@media (max-width: 1024px) {
+    .elementor-menu-toggle { color: var(--rc-color-primary) !important; }
+    .elementor-nav-menu--dropdown { background: var(--rc-color-bg) !important; }
+    .elementor-nav-menu--dropdown a { color: var(--rc-color-primary) !important; font-size: 18px !important; padding: 16px 24px !important; }
+}

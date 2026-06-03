@@ -1,0 +1,70 @@
+[
+  {
+    "key": "about",
+    "title": "About Us page",
+    "url": "https://proj.leo9studio.in/projects/crystal-wp/about/",
+    "summary": "Brand story page — hero, stats, vision/mission/values panel, journey timeline, livelihoods section, enquiry tiles, accreditations carousel, bottom CTA + footer. Reviewed on all three viewports.",
+    "issues": [
+      "Stats numbers are INCONSISTENT across viewports — desktop shows 49 / 1970 / 985 / 10+Cr but mobile shows 49 / 1980 / 990 / 10Cr. Same page should not change content per device.",
+      "Vision / Mission / Values panel: on desktop the inactive items (Mission, Values) are barely visible against the red background — looks like missing items rather than a tab control.",
+      "Accreditations carousel shows a clearly DUMMY certificate — issued to \"Kristen Kennedy\" signed by \"Chris Kah\" for \"E-Commerce Marketing Master\" course. This is placeholder content, must be replaced.",
+      "Journey timeline ('The Beginning In 1971', 'The Piezoelectric…') cards are different heights at desktop width — third card body looks cut.",
+      "Bottom red CTA section repeats the SAME hero heading 'Crafting Everyday Essentials with Care' that opens the page — feels redundant.",
+      "Above the CTA there are two red arrow buttons (left/right) sitting on a strip with no content — looks broken / orphaned.",
+      "Tablet (820 px): hero, stats and Vision panel inherit desktop layout — text and image clash, image bleeds out of grid.",
+      "Tablet: 'We are here to help you with' cards drop to 2-up with the third card alone on next row — orphaned card.",
+      "Mobile: Vision / Mission / Values turns into a stacked card list but only 'Our Vision' is shown — Mission and Values not visible without interaction, no hint of more content.",
+      "Mobile: hero image carousel below the body paragraph cuts the first and third cards — only the middle card is fully visible at any time.",
+      "Footer 'Terms Condition' link is hidden behind the WhatsApp FAB on tablet."
+    ]
+  },
+  {
+    "key": "contact",
+    "title": "Contact Us page",
+    "url": "https://proj.leo9studio.in/projects/crystal-wp/contact/",
+    "summary": "Contact + enquiry form page with map embed below the form. Reviewed on all three viewports.",
+    "issues": [
+      "DESKTOP MAP IS BROKEN — embed renders almost entirely grey, only a tiny fragment of the Google Map is visible in the centre. Iframe sizing / responsive width is wrong on desktop.",
+      "Tablet renders the map correctly — confirms the issue is desktop-only CSS.",
+      "Form has 'First Name / Last Name / Mobile No / Email / Requirement' but no terms / privacy checkbox before Submit — needed if GDPR / DPDP compliance matters.",
+      "No success / error message visible on the form area — no inline validation hint either.",
+      "Phone number formatted as '022-49702803 / 06 (Ask for Manager)' — the slash + space + (Ask for Manager) breaks visual scanning; consider two separate lines.",
+      "Social Media row at bottom-left only shows 4 icons (LinkedIn / YouTube / Instagram / Facebook) with no labels and very small touch targets.",
+      "Mobile: form labels are small (~12px) and the input boxes are tall — vertical balance feels off.",
+      "Mobile: contact info block uses two columns (email left, phone right) which feels cramped — should stack vertically.",
+      "Footer 'Terms Condition' is partially clipped by WhatsApp FAB on tablet (same issue as other pages)."
+    ]
+  },
+  {
+    "key": "archive",
+    "title": "Product Archive page (Non-Stick category)",
+    "url": "https://proj.leo9studio.in/projects/crystal-wp/product-category/non-stick/",
+    "summary": "WooCommerce product category archive. Reviewed on all three viewports — and the result is broken on every one.",
+    "issues": [
+      "CRITICAL: the archive does NOT render any products. Instead it shows the WordPress default 404 / search widget area — 'Recent Posts', 'Most Used Categories', 'Archives', 'Select Month' dropdown.",
+      "On mobile the page even prints 'It looks like nothing was found at this location. Maybe try one of the links below or a search?' — full default WP fallback.",
+      "All linked category URLs in the homepage navigation point here, so every category click currently lands on this broken page.",
+      "Page title / breadcrumb is also missing — no indication that this is the Non-Stick category.",
+      "Header on this page is the unchanged default — no category banner, no filters, no sort, no result count.",
+      "Footer wraps weirdly because the page body content is so short — large empty space between the small widget area and the footer.",
+      "Same broken behaviour reproduces on tablet and mobile — confirms it is a CMS / template wiring issue, not a viewport issue."
+    ]
+  },
+  {
+    "key": "product",
+    "title": "Single Product page (/product/)",
+    "url": "https://proj.leo9studio.in/projects/crystal-wp/product/",
+    "summary": "Single product detail template — captured at /product/. Reviewed on all three viewports.",
+    "issues": [
+      "CRITICAL: every product card image on this page is BROKEN — only the broken-image icon shows. None of the product photos load.",
+      "Hero banner at the top ('Mixer Grinder') also has a broken image icon at the top-left — the banner background image is missing.",
+      "All product card content is DUMMY placeholder — every card has the same title 'Crystal 1000 Watts Endura Pro Mixer Grinder with 6 Jars' with 'Size : Lorem ipsum' and 'Type : lorem ipsum'.",
+      "FAQ section below the products uses placeholder structure too — 'Section 1, Section 2 … Section 6' as accordion labels and 'Lorem ipsum dolor sit amet…' as body text.",
+      "'SEND REQUEST' and 'VIEW MORE' on each card are visually weighted the same — both red text, no hierarchy between primary and secondary action.",
+      "There is no price, no SKU, no variants, no add-to-cart on this listing — looks more like a static archive than a single product page.",
+      "Tablet: cards drop to 2-up but card heights are unequal — broken image area collapses while card text stays the same height.",
+      "Mobile: cards become single column, but the empty image area is still ~280 px tall — leaves a very long blank box above each title.",
+      "Mobile: hero banner reduces to a tall blank area with just 'Mixer Grinder' heading — no visual support for the category."
+    ]
+  }
+]

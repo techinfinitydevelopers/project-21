@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TFR Live Classes — Complete Guide</title>
+<style>
+  body{ font-family:-apple-system,Segoe UI,Roboto,sans-serif; max-width:920px; margin:40px auto; padding:0 30px; color:#222; line-height:1.6; }
+  h1{ color:#8B2E26; border-bottom:3px solid #C8A84B; padding-bottom:10px; }
+  h2{ color:#8B2E26; margin-top:38px; border-bottom:1px solid #E5DAC2; padding-bottom:6px; }
+  h3{ color:#5A4A2E; margin-top:24px; }
+  h4{ color:#7A6530; }
+  table{ border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+  th,td{ border:1px solid #D8CCAE; padding:8px 12px; text-align:left; vertical-align:top; }
+  th{ background:#F0E6D3; color:#5A4A2E; }
+  code{ background:#F5EFE0; padding:2px 6px; border-radius:3px; font-family:Menlo,Consolas,monospace; font-size:13px; color:#8B2E26; }
+  pre{ background:#1E1B17; color:#F0E6D3; padding:14px; border-radius:6px; overflow-x:auto; font-size:13px; }
+  ul,ol{ margin:8px 0 14px 0; }
+  li{ margin:4px 0; }
+  blockquote{ border-left:4px solid #C8A84B; margin:14px 0; padding:8px 16px; background:#FCF8F0; color:#5A4A2E; font-style:italic; }
+  .credential-box{ background:#FCF8F0; border:2px solid #C8A84B; border-radius:8px; padding:18px 22px; margin:14px 0; }
+  .credential-box h4{ margin-top:0; color:#8B2E26; }
+  .url{ color:#5A4A2E; font-family:monospace; background:#F5EFE0; padding:1px 4px; border-radius:2px; }
+  .role-tag{ display:inline-block; padding:2px 8px; background:#8B2E26; color:#fff; border-radius:10px; font-size:11px; letter-spacing:.04em; }
+  hr{ border:none; border-top:1px solid #D8CCAE; margin:30px 0; }
+  @media print { body{ max-width:100%; margin:0; padding:20px; font-size:11pt; } pre{ font-size:9pt; } }
+</style>
+</head>
+<body>
+
+<h1>TFR — Live Classes Module<br><small style="font-weight:400;font-size:18px;color:#5A4A2E;">Complete User Guide (Admin · Teacher · Coordinator · Student)</small></h1>
+
+<table>
+  <tr><th>Site</th><td><a href="https://tfrplay.com">https://tfrplay.com</a></td></tr>
+  <tr><th>Version</th><td>Live Classes v1 (Phases 1–7 complete)</td></tr>
+  <tr><th>Last updated</th><td>26-May-2026</td></tr>
+</table>
+
+<h2>1. Quick Credentials Reference</h2>
+
+<div class="credential-box">
+  <h4>1.1 Admin Logins (existing)</h4>
+  <table>
+    <tr><th>Email</th><th>Password</th><th>Notes</th></tr>
+    <tr><td><code>admin@thefoundationroom.in</code></td><td><i>your existing password</i></td><td>Primary admin</td></tr>
+    <tr><td><code>admin2@thefoundationroom.in</code></td><td><i>your existing password</i></td><td>Backup admin</td></tr>
+  </table>
+</div>
+
+<div class="credential-box">
+  <h4>1.2 Teacher Login (newly created for Live Classes)</h4>
+  <table>
+    <tr><th>Email</th><th>Password</th><th>Linked Teacher</th></tr>
+    <tr><td><code>niladri@thefoundationroom.in</code></td><td><code>Niladri@2026</code></td><td>Niladri Kumar (Sitar)</td></tr>
+  </table>
+  <p>On login, Niladri is auto-redirected to <span class="url">/teacher-live-dashboard.html</span></p>
+</div>
+
+<div class="credential-box">
+  <h4>1.3 Test Student Login</h4>
+  <table>
+    <tr><th>Email</th><th>Password</th></tr>
+    <tr><td><code>lctest@tfr.local</code></td><td><code>TestPass#2026</code></td></tr>
+  </table>
+</div>
+
+<h2>2. URL Map</h2>
+
+<h3>Public pages (anyone)</h3>
+<table>
+  <tr><th>URL</th><th>Purpose</th></tr>
+  <tr><td><span class="url">/live-classes</span></td><td>Instrument landing — Sitar / Kathak / Vocals</td></tr>
+  <tr><td><span class="url">/live-classes/niladri-kumar</span></td><td>Teacher hero + Raags Taught</td></tr>
+  <tr><td><span class="url">/live-classes/niladri-kumar/book</span></td><td>Date-wise slot list</td></tr>
+  <tr><td><span class="url">/live-classes/book/:slotId</span></td><td>Booking form + Razorpay</td></tr>
+  <tr><td><span class="url">/live-classes/thank-you</span></td><td>Confirmation page</td></tr>
+</table>
+
+<h3>Authenticated pages</h3>
+<table>
+  <tr><th>URL</th><th>Who</th></tr>
+  <tr><td><span class="url">/signin.html</span></td><td>Everyone — login + student register</td></tr>
+  <tr><td><span class="url">/admin-panel.html</span></td><td><span class="role-tag">Admin</span></td></tr>
+  <tr><td><span class="url">/admin-live-classes.html</span></td><td><span class="role-tag">Admin</span> Live Classes module</td></tr>
+  <tr><td><span class="url">/staff-register.html</span></td><td><span class="role-tag">Admin</span> HIDDEN URL — create staff (no public link)</td></tr>
+  <tr><td><span class="url">/teacher-live-dashboard.html</span></td><td><span class="role-tag">Teacher</span></td></tr>
+  <tr><td><span class="url">/coordinator-dashboard.html</span></td><td><span class="role-tag">Coordinator</span></td></tr>
+  <tr><td><span class="url">/my-live-classes.html</span></td><td><span class="role-tag">Student</span> upcoming + Join button</td></tr>
+  <tr><td><span class="url">/my-live-class-materials.html</span></td><td><span class="role-tag">Student</span> assigned content</td></tr>
+  <tr><td><span class="url">/live-class-room.html?b={bookingId}</span></td><td><span class="role-tag">Student</span> embedded Jitsi</td></tr>
+</table>
+
+<h3>Live meeting (Jitsi)</h3>
+<table>
+  <tr><th>URL pattern</th><th>Behaviour</th></tr>
+  <tr><td><code>https://meet.tfrplay.com/tfr-slot-{slotId}</code></td><td>Default per-slot Jitsi (embedded)</td></tr>
+  <tr><td><code>https://meet.google.com/...</code> (custom)</td><td>Opens in new tab (Google Meet blocks iframe)</td></tr>
+</table>
+
+<h2>3. Roles & Permissions</h2>
+<table>
+  <tr><th>Role</th><th>Can create</th><th>Can read</th><th>Can edit</th></tr>
+  <tr><td><b>Admin</b></td><td>Everything</td><td>Everything</td><td>Everything</td></tr>
+  <tr><td><b>Teacher</b></td><td>Own Coordinators · Content assignments</td><td>Own slots + students + bookings</td><td>Own assignments</td></tr>
+  <tr><td><b>Coordinator</b></td><td>Content assignments (for assigned teacher)</td><td>Assigned teacher's data</td><td>Assigned teacher's prices · own assignments</td></tr>
+  <tr><td><b>Instructor</b> (course-only)</td><td>—</td><td>Course portal</td><td>Existing course portal</td></tr>
+  <tr><td><b>Student</b></td><td>Bookings (public flow)</td><td>Own bookings + content + upcoming</td><td>—</td></tr>
+</table>
+
+<blockquote><b>Scoping guarantees</b> — enforced at SQL level. Teacher A cannot see Teacher B's data. Coordinator assigned to A cannot see B's data. Students see only own bookings (matched by user_id or email).</blockquote>
+
+<h2>4. Admin — Step-by-step</h2>
+
+<h3>4.1 Login</h3>
+<ol>
+  <li>Open <span class="url">https://tfrplay.com/signin.html</span></li>
+  <li>Use admin email + password → lands on <span class="url">/admin-panel.html</span></li>
+  <li>Sidebar → <b>Live Class Bookings</b> → opens <span class="url">/admin-live-classes.html</span></li>
+</ol>
+
+<h3>4.2 Create a Teacher profile</h3>
+<ol>
+  <li>Teachers tab → <b>+ New Teacher</b></li>
+  <li>Fill: Name, Slug, Instrument dropdown</li>
+  <li>Photo URL + Bio + Landing-page content</li>
+  <li>Scroll to <b>"Teacher login account"</b> → Email + Password → <b>"Create + link new user"</b></li>
+  <li>Save → teacher can now login</li>
+</ol>
+
+<h3>4.3 Create a Slot</h3>
+<ol>
+  <li>Slots tab → <b>+ New Slot</b></li>
+  <li>Select Teacher, Date, Start time, Duration, Total seats</li>
+  <li><b>Meet link: leave blank</b> → auto-generates Jitsi URL <code>https://meet.tfrplay.com/tfr-slot-{id}</code></li>
+  <li>OR paste Google Meet URL to override (opens in new tab)</li>
+  <li>Add price options → Save</li>
+</ol>
+
+<h3>4.4 Manage Coupons</h3>
+<ol>
+  <li>Coupons tab → <b>+ New Coupon</b></li>
+  <li>Code, type (% / flat), value, max uses, expiry</li>
+  <li>Delete: <b>soft</b> if used in bookings (deactivates), <b>hard</b> if unused</li>
+</ol>
+
+<h3>4.5 Create Staff Accounts (Hidden URL)</h3>
+<blockquote>Hidden URL — <b><code>https://tfrplay.com/staff-register.html</code></b> — admin-only, robots-noindex, not linked from public nav.</blockquote>
+<ol>
+  <li>Open URL above (must be logged in as admin)</li>
+  <li>Pick <b>role tile</b>: Instructor / Teacher / Coordinator</li>
+  <li>Fill First name, Last name, Email, Password</li>
+  <li><b>Teacher:</b> select instrument dropdown</li>
+  <li><b>Coordinator:</b> select assigned teacher from dropdown (required)</li>
+  <li>Create staff account</li>
+</ol>
+
+<h3>4.6 View Bookings + Export CSV</h3>
+<ol>
+  <li>Bookings tab → filter by slot/date/status</li>
+  <li><b>Export CSV</b> button downloads all data</li>
+</ol>
+
+<h2>5. Teacher — Step-by-step (Example: Niladri)</h2>
+
+<h3>5.1 Login</h3>
+<ol>
+  <li>Open <span class="url">https://tfrplay.com/signin.html</span></li>
+  <li>Email: <code>niladri@thefoundationroom.in</code></li>
+  <li>Password: <code>Niladri@2026</code></li>
+  <li><b>Auto-redirect</b> → <span class="url">/teacher-live-dashboard.html</span></li>
+</ol>
+
+<h3>5.2 Dashboard tabs</h3>
+
+<h4>My Slots</h4>
+<p>All slots (past + upcoming) with date/time/seats/Join link/status.</p>
+
+<h4>My Students</h4>
+<p>Paid bookings: Name, Email, Phone, Session date, Plan. Each row has <b>+ Assign content</b> button:</p>
+<ol>
+  <li>Click → modal opens</li>
+  <li>Type: PDF / Video / Link / Text note</li>
+  <li>Title (mandatory)</li>
+  <li>PDF/Video/Link: paste URL — Text: write inline</li>
+  <li><b>+ Assign</b> → student sees it immediately</li>
+</ol>
+
+<h4>All Bookings</h4>
+<p>Includes pending/cancelled/failed. View amounts, statuses, timestamps.</p>
+
+<h4>My Coordinators</h4>
+<ol>
+  <li><b>+ Add Coordinator</b> → modal: First/Last name, Email, Password</li>
+  <li>Coordinator auto-scoped to your teacher_id</li>
+  <li>They can edit your prices + assign content (only for your bookings)</li>
+  <li><b>Remove</b> button → deactivates that coordinator</li>
+</ol>
+
+<h3>5.3 Start a Class</h3>
+<ol>
+  <li>My Slots tab → at class time, click <b>Join →</b></li>
+  <li>Opens slot's meet link (Jitsi or Google Meet)</li>
+</ol>
+
+<h2>6. Coordinator — Step-by-step</h2>
+
+<h3>6.1 Login</h3>
+<ol>
+  <li>Email + Password (given by Admin or assigned Teacher)</li>
+  <li><b>Auto-redirect</b> → <span class="url">/coordinator-dashboard.html</span></li>
+  <li>Topbar shows "Coordinator for: {Teacher name}"</li>
+</ol>
+
+<h3>6.2 Dashboard tabs</h3>
+
+<h4>Slots & Prices <span style="font-weight:400;color:#5A4A2E;">— only coordinator can edit prices inline</span></h4>
+<ol>
+  <li>Each price option has editable Label + Amount + <b>Save</b></li>
+  <li>Click Save → updates instantly (toast)</li>
+  <li>Only your assigned teacher's prices are editable</li>
+</ol>
+
+<h4>Students</h4>
+<p>Paid bookings of assigned teacher. <b>+ Assign</b> button per row (same modal as teacher).</p>
+
+<h4>All Bookings</h4>
+<p>Read-only list of all bookings.</p>
+
+<h3>6.3 What Coordinator CANNOT do</h3>
+<ul>
+  <li>❌ See other teachers' data</li>
+  <li>❌ Edit teacher profile</li>
+  <li>❌ Create slots</li>
+  <li>❌ Delete bookings</li>
+  <li>❌ Access admin panel</li>
+</ul>
+
+<h2>7. Student — Step-by-step</h2>
+
+<h3>7.1 Book a class</h3>
+<ol>
+  <li><span class="url">/live-classes</span> → pick instrument</li>
+  <li>Pick teacher → see Raags Taught</li>
+  <li>"Choose Your Slot" → date-wise slot list</li>
+  <li>Click <b>Book →</b></li>
+  <li>Fill name/email/phone, pick plan, apply coupon</li>
+  <li>Pay via Razorpay (₹0 for FREEPASS)</li>
+  <li>Thank-you page + email arrives with Meet link</li>
+</ol>
+
+<h3>7.2 View upcoming classes</h3>
+<ol>
+  <li>Login at <span class="url">/signin.html</span></li>
+  <li>Sidebar → <b>My Live Classes</b></li>
+  <li>See cards for all paid sessions</li>
+  <li><b>"Join now →"</b> button appears 10 min before start, until 30 min after end</li>
+  <li>Click → Jitsi <b>embedded</b> inside dashboard</li>
+  <li>Grant camera/mic → join class</li>
+  <li><b>Leave Class</b> button exits cleanly</li>
+</ol>
+
+<h3>7.3 View assigned materials</h3>
+<ol>
+  <li>Sidebar → <b>Live Class Materials</b></li>
+  <li>Cards: type badge + title + teacher + session date</li>
+  <li>PDF/Video/Link: <b>Open →</b> in new tab</li>
+  <li>Text: shown inline</li>
+</ol>
+
+<h2>8. Jitsi / Google Meet behaviour</h2>
+
+<h3>Jitsi (default)</h3>
+<ul>
+  <li>URL: <code>https://meet.tfrplay.com/tfr-slot-{slotId}</code></li>
+  <li><b>Embedded inside</b> dashboard — no new tab</li>
+  <li>Auto-passes student name + email</li>
+  <li>Records joined_at on first join</li>
+  <li>Hosted on same VPS as TFR</li>
+</ul>
+
+<h3>Google Meet (override)</h3>
+<ul>
+  <li>Admin pastes Google Meet URL in slot's Meet link</li>
+  <li>Student page shows <b>"Open meeting in new tab →"</b> button (Google blocks iframe)</li>
+</ul>
+
+<h2>9. Troubleshooting</h2>
+<table>
+  <tr><th>Issue</th><th>Fix</th></tr>
+  <tr><td>"Access denied" on /staff-register.html</td><td>Login as admin first in same browser</td></tr>
+  <tr><td>Teacher login goes to course portal not LC dashboard</td><td>lc_teachers.user_id not linked — admin → Teachers → Edit → Link User</td></tr>
+  <tr><td>Coordinator "not assigned to any teacher"</td><td>Admin → users table → set assigned_teacher_id</td></tr>
+  <tr><td>"Join now" disabled</td><td>Class time not in window (10 min before → 30 min after end)</td></tr>
+  <tr><td>Jitsi room blank</td><td>Check meet.tfrplay.com reachable + browser camera permission</td></tr>
+  <tr><td>Price edit fails for coordinator</td><td>Verify coordinator's assigned_teacher_id matches slot's teacher_id</td></tr>
+</table>
+
+<h2>10. Backups on VPS</h2>
+<table>
+  <tr><th>Path</th><th>Date</th><th>Purpose</th></tr>
+  <tr><td><code>/root/backups/tfr-fullsystem-before-changes-26052026/</code></td><td>26-May-2026</td><td>Before LC v1 multi-role changes</td></tr>
+  <tr><td><code>/root/backups/tfr-fullsystem-post-sitar-raag-feature-20260519-0931/</code></td><td>19-May-2026</td><td>After Sitar raag feature</td></tr>
+</table>
+
+<h3>Restore command (emergency)</h3>
+<pre>ssh -i ~/.ssh/tfr_hostinger root@147.93.18.20
+cd /var/www
+pm2 stop tfr
+cp /root/backups/tfr-fullsystem-before-changes-26052026/archive.db tfr/data/archive.db
+pm2 start tfr</pre>
+
+<h2>11. Implementation log (what was built)</h2>
+
+<h3>Phase 1 — Raag removed from slots</h3>
+<ul><li>Slots date-based only · "Raags Taught" info-only · raag content assigned post-class</li></ul>
+
+<h3>Phase 2 — Multi-instrument</h3>
+<ul><li>Sitar / Kathak / Vocals always visible · admin instrument dropdown · "Coming soon" placeholder</li></ul>
+
+<h3>Phase 3 — Teacher login + scoped access</h3>
+<ul><li><code>lc_teachers.user_id</code> column · auto-redirect to teacher dashboard · <code>/api/lc/teacher/*</code> endpoints</li></ul>
+
+<h3>Phase 4 — Teacher dashboard</h3>
+<ul><li>4 tabs: My Slots / My Students / All Bookings / My Coordinators · stats cards</li></ul>
+
+<h3>Phase 5 — Post-class content assignment</h3>
+<ul><li><code>lc_assignments</code> table · "+ Assign content" button · student "My Materials" page</li></ul>
+
+<h3>Phase 6 — Coordinator role</h3>
+<ul><li>New role + DB trigger · <code>users.assigned_teacher_id</code> · scoped dashboard · price edit inline</li></ul>
+
+<h3>Phase 7 — Student Join Class + Jitsi</h3>
+<ul><li>Auto-Jitsi link · "My Live Classes" page · Time-based Join button · Jitsi embedded inside dashboard · joined_at tracking</li></ul>
+
+<h3>Extras</h3>
+<ul>
+  <li>Hidden staff register URL (admin-only)</li>
+  <li>Teacher creates own coordinators</li>
+  <li>Coupon soft-delete (preserves history)</li>
+  <li>No-cache headers on booking page</li>
+  <li>Before-changes backup (26-May-2026)</li>
+</ul>
+
+<hr>
+<p style="text-align:center;color:#5A4A2E;font-size:13px;"><i>End of guide. For access issues or feature requests, contact admin.</i></p>
+
+</body>
+</html>

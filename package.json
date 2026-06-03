@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "docx": "^9.7.0",
+    "image-size": "^2.0.2",
+    "puppeteer": "^25.1.0"
+  }
+}

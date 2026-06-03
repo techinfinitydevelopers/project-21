@@ -1,0 +1,6 @@
+#claudewp-wrap { max-width: 1100px; }
+#claudewp-wrap h1 { margin-bottom: 4px; }
+#claudewp-wrap code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+#claudewp-wrap .form-table th { width: 160px; }
+#claudewp-wrap table.widefat td, #claudewp-wrap table.widefat th { padding: 8px 12px; }
+#claudewp-wrap table.widefat code { background: #e8f4fd; color: #0073aa; }
